@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salience Chat · one chat for Claude and ChatGPT that remembers what matters</title>
+<meta name="description" content="Salience Chat is a free Chrome extension: chat with Claude or ChatGPT through the plan you already have, with memory that stays on your PC and shows you exactly what was sent.">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/logo-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/protocol.css?v=18">
+</head>
+<body class="product">
+<header class="nav solid" id="nav"><div class="wrap"><a class="logo" href="index.html"><img src="assets/logo-64.png" alt="" width="30" height="30">Salience</a><nav><a href="chat.html" class="navprod on">Salience Chat</a><a href="index.html#protocol">Protocol</a><a href="index.html#chamber">Live chamber</a><a href="index.html#proof">Proof</a><a href="agent.html">Agent CLI</a><a href="docs.html">Docs</a><a href="benchmarks.html">Benchmarks</a><a href="get-started.html">Get started</a></nav><a class="btn sm primary" href="get-started.html#chat">Install free</a></div></header>
+
+<!-- PRODUCT HERO -->
+<section class="pc-hero">
+  <div class="wrap pc-hero-in">
+    <div>
+      <a class="pill" href="get-started.html#chat"><b>NEW · v1.0</b><span class="beat"></span>Our first product · free Chrome extension</a>
+      <h1><span class="sal">Salience</span> Chat.<br><em class="s">One chat for Claude and ChatGPT that remembers what matters.</em></h1>
+      <p class="lede">Chat with Claude or ChatGPT in a side panel in Chrome, through the plan you already pay for. Salience Chat keeps your memories and chat history on your PC, picks the few that matter for each message, and shows you exactly what it sent to the AI.</p>
+      <div class="cta">
+        <a class="btn primary" href="get-started.html#chat">Install free →</a>
+        <a class="btn" href="#use">Ways to use it ↓</a>
+      </div>
+      <ul class="pc-badges"><li>Free</li><li>No API key</li><li>Chats stay on your PC</li><li>Windows · Chrome or Edge</li></ul>
+    </div>
+
+    <!-- Illustration of the side panel -->
+    <figure class="pc-mock" aria-label="Illustration of the Salience Chat side panel">
+      <div class="pm-top"><span class="pm-logo"></span><b>Salience Chat</b><span class="pm-ai">Claude · Sonnet ▾</span></div>
+      <div class="pm-tabs"><span class="on">Chat</span><span>Projects</span><span>Memory</span><span>Settings</span></div>
+      <div class="pm-chat">
+        <div class="pm-msg me">Draft the intro for my thesis chapter 3.</div>
+        <div class="pm-msg ai">Here's a draft that follows your outline: three research questions, and British spelling as you prefer…<span class="pm-tag">Claude · sonnet</span></div>
+      </div>
+      <div class="pm-why">
+        <div class="pm-why-h"><span>What the AI saw</span><span class="mono">4 of 37 considered</span></div>
+        <div class="pm-row in"><i>✓</i><span>Rule: write in British English</span><b>0.81</b></div>
+        <div class="pm-row in"><i>✓</i><span>Chapter 3 outline (project: Thesis)</span><b>0.74</b></div>
+        <div class="pm-row in"><i>✓</i><span>Decision: three research questions, not four</span><b>0.66</b></div>
+        <div class="pm-row"><i>–</i><span>Small talk about the weekend</span><b>0.12</b></div>
+      </div>
+      <figcaption>Illustration of the panel. Your own panel shows your chats and memories.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- WHAT IT IS -->
+<section class="pc-sec" id="what">
+  <div class="wrap">
+    <div class="eyebrow" data-n="01">What makes it different</div>
+    <h2>Six things a normal chat window doesn't do.</h2>
+    <div class="pc-grid">
+      <div class="pc-card"><span class="pc-n">01</span><h3>Claude and ChatGPT in one chat</h3><p>Pick the AI and model in the chat bar and switch any time, even mid-conversation. Both see the same chat history and the same memories.</p></div>
+      <div class="pc-card"><span class="pc-n">02</span><h3>Uses the plan you already have</h3><p>It runs through Claude Code or the Codex CLI on your PC, signed in with your Claude or ChatGPT plan. No API key and no extra bill from us.</p></div>
+      <div class="pc-card"><span class="pc-n">03</span><h3>Remembers what matters</h3><p>Rules, preferences, facts and decisions are saved as memories. Small talk and near-duplicates are not. Every memory gets a <span class="sal">Salience</span> score, and only the best ones for each message are sent.</p></div>
+      <div class="pc-card"><span class="pc-n">04</span><h3>Shows its work</h3><p>For every reply, open <b>Why</b> to see each memory and past message that was considered, its score, its reasons, and whether it was sent. Wrong memory? Edit or delete it.</p></div>
+      <div class="pc-card"><span class="pc-n">05</span><h3>Brings your old chats with you</h3><p>Import the official export from ChatGPT or Claude.ai. Search old chats, continue them with either AI, and let them inform new answers.</p></div>
+      <div class="pc-card"><span class="pc-n">06</span><h3>Stays on your PC</h3><p>Chats, memories and projects are stored in your Chrome profile. There is no Salience server. Only the message and the context picked for it go to the AI you choose.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WAYS TO USE IT -->
+<section class="pc-sec" id="use">
+  <div class="wrap">
+    <div class="eyebrow" data-n="02">Ways to use it</div>
+    <h2>Five everyday ways to use <span class="sal">Salience</span> Chat.</h2>
+    <div class="pc-uses">
+      <div class="pc-use">
+        <div class="pc-use-h"><span class="pc-k">Long projects</span><h3>Stop re-explaining your project.</h3></div>
+        <p>Create a project, for example <i>Thesis</i>, <i>Website redesign</i> or <i>Job search</i>, and give it instructions. Every chat in it gets the project's instructions plus the decisions and facts from its earlier chats that fit the new question.</p>
+        <p class="pc-try"><b>Try:</b> Projects → New project → write "Audience: first-year students. Tone: friendly." Then ask for a lesson plan in a new chat.</p>
+      </div>
+      <div class="pc-use">
+        <div class="pc-use-h"><span class="pc-k">Second opinion</span><h3>Ask Claude, then ask ChatGPT. Same context.</h3></div>
+        <p>Get an answer from one AI, switch the model menu to the other, and ask "do you agree?". Both read the same chat and memories, so you compare answers, not setups.</p>
+        <p class="pc-try"><b>Try:</b> ask Claude to review a plan, then pick <i>ChatGPT · Default</i> in the chat bar and ask what it would change.</p>
+      </div>
+      <div class="pc-use">
+        <div class="pc-use-h"><span class="pc-k">Your history</span><h3>Pick up old conversations where you left them.</h3></div>
+        <p>Import your ChatGPT or Claude.ai history once. The chats land in their own project, searchable by title, and you can continue any of them with either AI.</p>
+        <p class="pc-try"><b>Try:</b> chatgpt.com → Settings → Data controls → Export data. Then Projects → <i>Import your ChatGPT / Claude history</i> and pick the zip.</p>
+      </div>
+      <div class="pc-use">
+        <div class="pc-use-h"><span class="pc-k">Personal preferences</span><h3>Say it once. It's remembered.</h3></div>
+        <p>Tell it how you like things: units, spelling, tone, your tools, your constraints. Preferences and rules are saved with a high score and come back whenever they're relevant, in any chat.</p>
+        <p class="pc-try"><b>Try:</b> "From now on, use metric units and keep answers under 150 words." Then check Memory → Saved.</p>
+      </div>
+      <div class="pc-use">
+        <div class="pc-use-h"><span class="pc-k">Trust, but verify</span><h3>See exactly what the AI was told.</h3></div>
+        <p>When an answer seems off, open Memory → <b>Why</b>. You see which memories and past messages were sent, which were left out and why. Fix a wrong memory and ask again.</p>
+        <p class="pc-try"><b>Try:</b> after any reply, Memory → Chat scores → <i>What the AI saw</i>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="pc-sec" id="how">
+  <div class="wrap">
+    <div class="eyebrow" data-n="03">How it works</div>
+    <h2>Three steps behind every message.</h2>
+    <ol class="pc-steps">
+      <li><span class="pc-n">1</span><h3>You write a message</h3><p>In any chat or project, to Claude or ChatGPT.</p></li>
+      <li><span class="pc-n">2</span><h3><span class="sal">Salience</span> picks the context</h3><p>Your memories and past messages are scored against the message with the open <a href="index.html#factors">Salience formula</a>. The best ones that fit a small budget are kept; your latest exchange is always kept.</p></li>
+      <li><span class="pc-n">3</span><h3>Your AI answers</h3><p>The message and the picked context go to the AI you chose, through your own plan. The reply comes back to the panel, with a record of what was sent.</p></li>
+    </ol>
+    <p class="pc-note">Salience Chat is the first product built on the <a href="index.html">Salience Protocol</a>, the open method for deciding what context an AI should see. The scoring is the same code as the open-source SDK, checked against it on thousands of cases.</p>
+  </div>
+</section>
+
+<!-- LIMITS -->
+<section class="pc-sec" id="limits">
+  <div class="wrap pc-two">
+    <div>
+      <div class="eyebrow" data-n="04">Honest limits</div>
+      <h2>Version 1.0 is a first release.</h2>
+      <p class="sub">We'd rather you know these up front.</p>
+    </div>
+    <ul class="pc-limits">
+      <li><b>Windows only for now.</b> Chrome or Edge on Windows 10 (1803 or later) or 11. Mac and Linux are not supported yet.</li>
+      <li><b>Your messages go to the AI you pick.</b> Each message and the context picked for it are sent to Anthropic (Claude) or OpenAI (ChatGPT), under their terms. Check that your plan allows use through Claude Code or the Codex CLI.</li>
+      <li><b>Scoring is rules, not magic.</b> The signals are keyword and statistics rules tuned for English. They are fast and explainable, and sometimes wrong, which is why every choice is shown.</li>
+      <li><b>ChatGPT runs through the Codex CLI.</b> The bridge switches off every tool it can and uses a read-only sandbox, but Codex can't be made fully tool-free. Details are in the <a href="privacy.html">privacy policy</a>.</li>
+      <li><b>One-time setup.</b> A small helper (the AI bridge) has to be installed on your PC. The panel guides you, and it takes a few minutes.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="pc-sec" id="faq">
+  <div class="wrap">
+    <div class="eyebrow" data-n="05">Questions</div>
+    <h2>Frequently asked.</h2>
+    <div class="pc-faq">
+      <details><summary>Is it really free?</summary><p>Yes. Salience Chat is free and open source (Apache-2.0). You use your own Claude or ChatGPT plan; we don't charge for anything.</p></details>
+      <details><summary>Do I need an API key?</summary><p>No. It signs in through Claude Code or the Codex CLI with the plan you already have. The panel can install either tool for you with one click.</p></details>
+      <details><summary>Where are my chats and memories stored?</summary><p>In your Chrome profile on your PC. Nothing is uploaded to us; there is no Salience server. You can export a backup, or remove everything by removing the extension.</p></details>
+      <details><summary>Do I need both Claude and ChatGPT?</summary><p>No, one is enough. With both, you can switch between them in the same chat.</p></details>
+      <details><summary>How is this different from the memory built into ChatGPT or Claude?</summary><p>It works across both AIs, it keeps memory on your PC instead of the provider's servers, and it shows you every memory that was used for each reply and why, so you can correct it.</p></details>
+      <details><summary>What is the Salience Protocol?</summary><p>The open method that scores which context matters for a request. Salience Chat is the first app built on it. Developers can use the same scoring in their own apps: see the <a href="docs.html">docs</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing pc-close">
+  <div class="wrap" style="position:relative">
+    <h2>Try <span class="sal">Salience</span> Chat. <em class="s grad">It's free.</em></h2>
+    <p class="sub">Setup takes a few minutes, and the panel walks you through it.</p>
+    <div class="cta"><a class="btn primary" href="get-started.html#chat">Install free →</a><a class="btn" href="privacy.html">Privacy policy</a></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span><span class="sal">Salience</span> Chat v1.0 · free · Apache-2.0 · not affiliated with Anthropic or OpenAI</span><span><a href="index.html">Home</a> · <a href="docs.html">Docs</a> · <a href="benchmarks.html">Benchmarks</a> · <a href="agent.html">Agent CLI</a> · <a href="demo/index.html">Analyser</a> · <a href="get-started.html">Get started</a> · <a href="privacy.html">Privacy</a></span></div></footer>
+</body>
+</html>

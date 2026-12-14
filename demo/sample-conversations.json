@@ -1,0 +1,1727 @@
+[
+ {
+  "title": "Home server and backups",
+  "id": "sample-1",
+  "mapping": {
+   "c0-n0": {
+    "id": "c0-n0",
+    "parent": null,
+    "children": [
+     "c0-n1"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715000342.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "I'm setting up a home server. It's an Intel NUC with 32 GB RAM running Proxmox 8.1, and the NAS is a Synology DS923+ at 192.168.1.40."
+      ]
+     }
+    }
+   },
+   "c0-n1": {
+    "id": "c0-n1",
+    "parent": "c0-n0",
+    "children": [
+     "c0-n2"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715000676.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Nice setup. Proxmox 8.1 on a NUC with 32 GB is plenty for a few VMs and containers, and the DS923+ is a good backup target. Give both static addresses so backups don't break when the router reassigns IPs."
+      ]
+     }
+    }
+   },
+   "c0-n2": {
+    "id": "c0-n2",
+    "parent": "c0-n1",
+    "children": [
+     "c0-n3"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715000791.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Backups should run nightly at 02:30 and keep 14 daily copies. The share is called vault-backups."
+      ]
+     }
+    }
+   },
+   "c0-n3": {
+    "id": "c0-n3",
+    "parent": "c0-n2",
+    "children": [
+     "c0-n4"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715000859.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Got it: a nightly job at 02:30 to the vault-backups share with 14 dailies retained. Use Proxmox's built-in backup scheduler with the NFS or SMB storage pointed at the NAS."
+      ]
+     }
+    }
+   },
+   "c0-n4": {
+    "id": "c0-n4",
+    "parent": "c0-n3",
+    "children": [
+     "c0-n5"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715001107.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Explain the difference between TCP and UDP briefly."
+      ]
+     }
+    }
+   },
+   "c0-n5": {
+    "id": "c0-n5",
+    "parent": "c0-n4",
+    "children": [
+     "c0-n6"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715001282.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "TCP gives you a reliable, ordered byte stream with retransmission and congestion control; it costs a handshake and some latency. UDP sends independent datagrams with no delivery guarantee, which suits games, voice and DNS where late data is useless anyway."
+      ]
+     }
+    }
+   },
+   "c0-n6": {
+    "id": "c0-n6",
+    "parent": "c0-n5",
+    "children": [
+     "c0-n7"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715001374.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "How do I stay focused when working from home?"
+      ]
+     }
+    }
+   },
+   "c0-n7": {
+    "id": "c0-n7",
+    "parent": "c0-n6",
+    "children": [
+     "c0-n8"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715001440.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Keep a fixed start ritual, work in 50-minute blocks with real breaks, and keep your phone in another room. A written plan for the day with three priorities beats a long to-do list. Close chat apps during deep-work blocks."
+      ]
+     }
+    }
+   },
+   "c0-n8": {
+    "id": "c0-n8",
+    "parent": "c0-n7",
+    "children": [
+     "c0-n9"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715001735.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "How do I reverse a list in Python?"
+      ]
+     }
+    }
+   },
+   "c0-n9": {
+    "id": "c0-n9",
+    "parent": "c0-n8",
+    "children": [
+     "c0-n10"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715002110.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Use `items.reverse()` to reverse in place, or `items[::-1]` to get a reversed copy. For large lists the in-place version avoids an extra allocation. If you only need to iterate backwards, `reversed(items)` returns an iterator and copies nothing."
+      ]
+     }
+    }
+   },
+   "c0-n10": {
+    "id": "c0-n10",
+    "parent": "c0-n9",
+    "children": [
+     "c0-n11"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715002454.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "What's a good way to structure a weekly meal plan?"
+      ]
+     }
+    }
+   },
+   "c0-n11": {
+    "id": "c0-n11",
+    "parent": "c0-n10",
+    "children": [
+     "c0-n12"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715002495.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Pick two or three base recipes you can cook in bulk, then vary sides and sauces through the week. Plan leftovers on purpose: Sunday's roast becomes Tuesday's wraps. Keep one flexible night for whatever needs using up, and write the shopping list from the plan, not from memory."
+      ]
+     }
+    }
+   },
+   "c0-n12": {
+    "id": "c0-n12",
+    "parent": "c0-n11",
+    "children": [
+     "c0-n13"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715002819.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "What does `git rebase -i` do?"
+      ]
+     }
+    }
+   },
+   "c0-n13": {
+    "id": "c0-n13",
+    "parent": "c0-n12",
+    "children": [
+     "c0-n14"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715003041.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "It opens an editor listing your recent commits so you can reorder, squash, edit or drop them before they are replayed onto the new base. It rewrites history, so avoid it on branches other people have already pulled."
+      ]
+     }
+    }
+   },
+   "c0-n14": {
+    "id": "c0-n14",
+    "parent": "c0-n13",
+    "children": [
+     "c0-n15"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715003292.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "How long should I rest bread dough?"
+      ]
+     }
+    }
+   },
+   "c0-n15": {
+    "id": "c0-n15",
+    "parent": "c0-n14",
+    "children": [
+     "c0-n16"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715003646.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "For a basic yeasted loaf, the first rise usually takes 1 to 2 hours at room temperature, until roughly doubled. After shaping, a second proof of 45 to 60 minutes is typical. A cold overnight rise in the fridge gives more flavour."
+      ]
+     }
+    }
+   },
+   "c0-n16": {
+    "id": "c0-n16",
+    "parent": "c0-n15",
+    "children": [
+     "c0-n17"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715004044.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Remind me, what IP is my NAS on and what's the share name? I need it for the new VM."
+      ]
+     }
+    }
+   },
+   "c0-n17": {
+    "id": "c0-n17",
+    "parent": "c0-n16",
+    "children": [
+     "c0-n18"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715004379.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Your Synology DS923+ is at 192.168.1.40, and the backup share is vault-backups. Mount it on the new VM the same way as the others."
+      ]
+     }
+    }
+   },
+   "c0-n18": {
+    "id": "c0-n18",
+    "parent": "c0-n17",
+    "children": [
+     "c0-n19"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715004731.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Any tips for writing clearer emails?"
+      ]
+     }
+    }
+   },
+   "c0-n19": {
+    "id": "c0-n19",
+    "parent": "c0-n18",
+    "children": [
+     "c0-n20"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715004831.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Put the ask in the first two lines, then the context. One topic per email. Use the subject line as a summary, for example 'Decision needed by Friday: vendor choice'. Cut hedging words, and end with the next step and who owns it."
+      ]
+     }
+    }
+   },
+   "c0-n20": {
+    "id": "c0-n20",
+    "parent": "c0-n19",
+    "children": [
+     "c0-n21"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715005170.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Summarise what a CDN does."
+      ]
+     }
+    }
+   },
+   "c0-n21": {
+    "id": "c0-n21",
+    "parent": "c0-n20",
+    "children": [
+     "c0-n22"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715005197.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "A content delivery network keeps copies of your static files on servers close to users, so pages load faster and your origin server handles less traffic. Most also absorb traffic spikes and some attacks."
+      ]
+     }
+    }
+   },
+   "c0-n22": {
+    "id": "c0-n22",
+    "parent": "c0-n21",
+    "children": [
+     "c0-n23"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715005487.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "I want to change the backup schedule. What time does it run now and how many copies does it keep?"
+      ]
+     }
+    }
+   },
+   "c0-n23": {
+    "id": "c0-n23",
+    "parent": "c0-n22",
+    "children": [
+     "c0-n24"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715005539.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "It currently runs nightly at 02:30 and keeps 14 daily copies on vault-backups. If you move it, keep it outside the NAS's own maintenance window."
+      ]
+     }
+    }
+   },
+   "c0-n24": {
+    "id": "c0-n24",
+    "parent": "c0-n23",
+    "children": [
+     "c0-n25"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715005589.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "What should I pack for a weekend hiking trip?"
+      ]
+     }
+    }
+   },
+   "c0-n25": {
+    "id": "c0-n25",
+    "parent": "c0-n24",
+    "children": [
+     "c0-n26"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715005627.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Layers rather than one heavy jacket, a waterproof shell, two litres of water, snacks with salt, a headlamp, a basic first-aid kit, a map that works offline, and broken-in boots. Check the forecast the night before and tell someone your route."
+      ]
+     }
+    }
+   },
+   "c0-n26": {
+    "id": "c0-n26",
+    "parent": "c0-n25",
+    "children": [
+     "c0-n27"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715005744.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Is it worth learning SQL window functions?"
+      ]
+     }
+    }
+   },
+   "c0-n27": {
+    "id": "c0-n27",
+    "parent": "c0-n26",
+    "children": [
+     "c0-n28"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715005887.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Yes. Window functions such as ROW_NUMBER, LAG and running SUMs replace many self-joins and subqueries, and they make reports on rankings, gaps and moving averages short and fast."
+      ]
+     }
+    }
+   },
+   "c0-n28": {
+    "id": "c0-n28",
+    "parent": "c0-n27",
+    "children": [
+     "c0-n29"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715006214.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Will a 7B model run on my server for local AI?"
+      ]
+     }
+    }
+   },
+   "c0-n29": {
+    "id": "c0-n29",
+    "parent": "c0-n28",
+    "children": [],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715006249.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "On the NUC with 32 GB RAM, a quantised 7B model runs fine on CPU in a Proxmox 8.1 LXC container or VM; expect a few tokens per second. Give the guest at least 12 GB."
+      ]
+     }
+    }
+   }
+  },
+  "current_node": "c0-n29"
+ },
+ {
+  "title": "Trip to Lisbon",
+  "id": "sample-2",
+  "mapping": {
+   "c1-n0": {
+    "id": "c1-n0",
+    "parent": null,
+    "children": [
+     "c1-n1"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715265724.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "We're going to Lisbon from 14 to 19 May. The hotel is Casa Alfama Azul on Rua dos Remédios, and our flight lands at 09:40 on TP1351."
+      ]
+     }
+    }
+   },
+   "c1-n1": {
+    "id": "c1-n1",
+    "parent": "c1-n0",
+    "children": [
+     "c1-n2"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715265746.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Lovely. With TP1351 landing at 09:40 you'll have most of the first day. Casa Alfama Azul is in Alfama, so you're close to the castle and the viewpoints; bags can usually be left at reception before check-in."
+      ]
+     }
+    }
+   },
+   "c1-n2": {
+    "id": "c1-n2",
+    "parent": "c1-n1",
+    "children": [
+     "c1-n3"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715266105.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "My partner is vegetarian and allergic to cashews, so restaurants need to handle that."
+      ]
+     }
+    }
+   },
+   "c1-n3": {
+    "id": "c1-n3",
+    "parent": "c1-n2",
+    "children": [
+     "c1-n4"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715266168.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Noted: vegetarian and a cashew allergy. Portuguese menus lean on fish and meat, so look for places that list vegetarian dishes clearly and mention the allergy when booking."
+      ]
+     }
+    }
+   },
+   "c1-n4": {
+    "id": "c1-n4",
+    "parent": "c1-n3",
+    "children": [
+     "c1-n5"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715266422.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "How do I reverse a list in Python?"
+      ]
+     }
+    }
+   },
+   "c1-n5": {
+    "id": "c1-n5",
+    "parent": "c1-n4",
+    "children": [
+     "c1-n6"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715266777.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Use `items.reverse()` to reverse in place, or `items[::-1]` to get a reversed copy. For large lists the in-place version avoids an extra allocation. If you only need to iterate backwards, `reversed(items)` returns an iterator and copies nothing."
+      ]
+     }
+    }
+   },
+   "c1-n6": {
+    "id": "c1-n6",
+    "parent": "c1-n5",
+    "children": [
+     "c1-n7"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715266939.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Any tips for writing clearer emails?"
+      ]
+     }
+    }
+   },
+   "c1-n7": {
+    "id": "c1-n7",
+    "parent": "c1-n6",
+    "children": [
+     "c1-n8"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715267167.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Put the ask in the first two lines, then the context. One topic per email. Use the subject line as a summary, for example 'Decision needed by Friday: vendor choice'. Cut hedging words, and end with the next step and who owns it."
+      ]
+     }
+    }
+   },
+   "c1-n8": {
+    "id": "c1-n8",
+    "parent": "c1-n7",
+    "children": [
+     "c1-n9"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715267469.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Explain the difference between TCP and UDP briefly."
+      ]
+     }
+    }
+   },
+   "c1-n9": {
+    "id": "c1-n9",
+    "parent": "c1-n8",
+    "children": [
+     "c1-n10"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715267531.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "TCP gives you a reliable, ordered byte stream with retransmission and congestion control; it costs a handshake and some latency. UDP sends independent datagrams with no delivery guarantee, which suits games, voice and DNS where late data is useless anyway."
+      ]
+     }
+    }
+   },
+   "c1-n10": {
+    "id": "c1-n10",
+    "parent": "c1-n9",
+    "children": [
+     "c1-n11"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715267913.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "What should I pack for a weekend hiking trip?"
+      ]
+     }
+    }
+   },
+   "c1-n11": {
+    "id": "c1-n11",
+    "parent": "c1-n10",
+    "children": [
+     "c1-n12"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715268063.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Layers rather than one heavy jacket, a waterproof shell, two litres of water, snacks with salt, a headlamp, a basic first-aid kit, a map that works offline, and broken-in boots. Check the forecast the night before and tell someone your route."
+      ]
+     }
+    }
+   },
+   "c1-n12": {
+    "id": "c1-n12",
+    "parent": "c1-n11",
+    "children": [
+     "c1-n13"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715268244.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "How do I stay focused when working from home?"
+      ]
+     }
+    }
+   },
+   "c1-n13": {
+    "id": "c1-n13",
+    "parent": "c1-n12",
+    "children": [
+     "c1-n14"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715268381.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Keep a fixed start ritual, work in 50-minute blocks with real breaks, and keep your phone in another room. A written plan for the day with three priorities beats a long to-do list. Close chat apps during deep-work blocks."
+      ]
+     }
+    }
+   },
+   "c1-n14": {
+    "id": "c1-n14",
+    "parent": "c1-n13",
+    "children": [
+     "c1-n15"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715268663.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "What's a good way to structure a weekly meal plan?"
+      ]
+     }
+    }
+   },
+   "c1-n15": {
+    "id": "c1-n15",
+    "parent": "c1-n14",
+    "children": [
+     "c1-n16"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715268830.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Pick two or three base recipes you can cook in bulk, then vary sides and sauces through the week. Plan leftovers on purpose: Sunday's roast becomes Tuesday's wraps. Keep one flexible night for whatever needs using up, and write the shopping list from the plan, not from memory."
+      ]
+     }
+    }
+   },
+   "c1-n16": {
+    "id": "c1-n16",
+    "parent": "c1-n15",
+    "children": [
+     "c1-n17"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715268865.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "What time do we land again, and what's the flight number?"
+      ]
+     }
+    }
+   },
+   "c1-n17": {
+    "id": "c1-n17",
+    "parent": "c1-n16",
+    "children": [
+     "c1-n18"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715268920.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Your flight TP1351 lands at 09:40 on 14 May. From the airport the metro or a taxi gets you to Alfama in about 30 minutes."
+      ]
+     }
+    }
+   },
+   "c1-n18": {
+    "id": "c1-n18",
+    "parent": "c1-n17",
+    "children": [
+     "c1-n19"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715269228.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "How long should I rest bread dough?"
+      ]
+     }
+    }
+   },
+   "c1-n19": {
+    "id": "c1-n19",
+    "parent": "c1-n18",
+    "children": [
+     "c1-n20"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715269303.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "For a basic yeasted loaf, the first rise usually takes 1 to 2 hours at room temperature, until roughly doubled. After shaping, a second proof of 45 to 60 minutes is typical. A cold overnight rise in the fridge gives more flavour."
+      ]
+     }
+    }
+   },
+   "c1-n20": {
+    "id": "c1-n20",
+    "parent": "c1-n19",
+    "children": [
+     "c1-n21"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715269528.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Summarise what a CDN does."
+      ]
+     }
+    }
+   },
+   "c1-n21": {
+    "id": "c1-n21",
+    "parent": "c1-n20",
+    "children": [
+     "c1-n22"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715269603.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "A content delivery network keeps copies of your static files on servers close to users, so pages load faster and your origin server handles less traffic. Most also absorb traffic spikes and some attacks."
+      ]
+     }
+    }
+   },
+   "c1-n22": {
+    "id": "c1-n22",
+    "parent": "c1-n21",
+    "children": [
+     "c1-n23"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715269771.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Can you suggest a dinner place for our last night?"
+      ]
+     }
+    }
+   },
+   "c1-n23": {
+    "id": "c1-n23",
+    "parent": "c1-n22",
+    "children": [
+     "c1-n24"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715269988.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "For 19 May, pick somewhere near Casa Alfama Azul that marks vegetarian dishes clearly, and tell them about the cashew allergy when you book, since some sauces and desserts use cashews."
+      ]
+     }
+    }
+   },
+   "c1-n24": {
+    "id": "c1-n24",
+    "parent": "c1-n23",
+    "children": [
+     "c1-n25"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715270042.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "What does `git rebase -i` do?"
+      ]
+     }
+    }
+   },
+   "c1-n25": {
+    "id": "c1-n25",
+    "parent": "c1-n24",
+    "children": [
+     "c1-n26"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715270070.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "It opens an editor listing your recent commits so you can reorder, squash, edit or drop them before they are replayed onto the new base. It rewrites history, so avoid it on branches other people have already pulled."
+      ]
+     }
+    }
+   },
+   "c1-n26": {
+    "id": "c1-n26",
+    "parent": "c1-n25",
+    "children": [
+     "c1-n27"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715270440.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Is it worth learning SQL window functions?"
+      ]
+     }
+    }
+   },
+   "c1-n27": {
+    "id": "c1-n27",
+    "parent": "c1-n26",
+    "children": [
+     "c1-n28"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715270460.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Yes. Window functions such as ROW_NUMBER, LAG and running SUMs replace many self-joins and subqueries, and they make reports on rankings, gaps and moving averages short and fast."
+      ]
+     }
+    }
+   },
+   "c1-n28": {
+    "id": "c1-n28",
+    "parent": "c1-n27",
+    "children": [
+     "c1-n29"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715270589.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Which neighbourhood is our hotel in? A friend wants to meet nearby."
+      ]
+     }
+    }
+   },
+   "c1-n29": {
+    "id": "c1-n29",
+    "parent": "c1-n28",
+    "children": [],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715270716.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Casa Alfama Azul is on Rua dos Remédios in Alfama. Suggest meeting at Miradouro de Santa Luzia, a short walk away."
+      ]
+     }
+    }
+   }
+  },
+  "current_node": "c1-n29"
+ },
+ {
+  "title": "Side project: invoice app",
+  "id": "sample-3",
+  "mapping": {
+   "c2-n0": {
+    "id": "c2-n0",
+    "parent": null,
+    "children": [
+     "c2-n1"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715530281.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "I'm building an invoice app with FastAPI and Postgres 16. Payments go through Stripe and the webhook endpoint is /hooks/stripe."
+      ]
+     }
+    }
+   },
+   "c2-n1": {
+    "id": "c2-n1",
+    "parent": "c2-n0",
+    "children": [
+     "c2-n2"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715530439.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Good stack. Verify the Stripe signature on /hooks/stripe using the raw request body, and make the handler idempotent with the event id, since Stripe retries."
+      ]
+     }
+    }
+   },
+   "c2-n2": {
+    "id": "c2-n2",
+    "parent": "c2-n1",
+    "children": [
+     "c2-n3"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715530631.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Invoices must use the format INV-2024-0001 and reset numbering every January. Tax is 21% VAT for my customers."
+      ]
+     }
+    }
+   },
+   "c2-n3": {
+    "id": "c2-n3",
+    "parent": "c2-n2",
+    "children": [
+     "c2-n4"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715530695.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "So numbers like INV-2024-0001, resetting each January, with 21% VAT. Generate numbers inside a transaction with a per-year sequence table so two invoices can't get the same number."
+      ]
+     }
+    }
+   },
+   "c2-n4": {
+    "id": "c2-n4",
+    "parent": "c2-n3",
+    "children": [
+     "c2-n5"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715530874.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "What's a good way to structure a weekly meal plan?"
+      ]
+     }
+    }
+   },
+   "c2-n5": {
+    "id": "c2-n5",
+    "parent": "c2-n4",
+    "children": [
+     "c2-n6"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715531064.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Pick two or three base recipes you can cook in bulk, then vary sides and sauces through the week. Plan leftovers on purpose: Sunday's roast becomes Tuesday's wraps. Keep one flexible night for whatever needs using up, and write the shopping list from the plan, not from memory."
+      ]
+     }
+    }
+   },
+   "c2-n6": {
+    "id": "c2-n6",
+    "parent": "c2-n5",
+    "children": [
+     "c2-n7"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715531091.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "How long should I rest bread dough?"
+      ]
+     }
+    }
+   },
+   "c2-n7": {
+    "id": "c2-n7",
+    "parent": "c2-n6",
+    "children": [
+     "c2-n8"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715531320.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "For a basic yeasted loaf, the first rise usually takes 1 to 2 hours at room temperature, until roughly doubled. After shaping, a second proof of 45 to 60 minutes is typical. A cold overnight rise in the fridge gives more flavour."
+      ]
+     }
+    }
+   },
+   "c2-n8": {
+    "id": "c2-n8",
+    "parent": "c2-n7",
+    "children": [
+     "c2-n9"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715531400.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Explain the difference between TCP and UDP briefly."
+      ]
+     }
+    }
+   },
+   "c2-n9": {
+    "id": "c2-n9",
+    "parent": "c2-n8",
+    "children": [
+     "c2-n10"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715531488.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "TCP gives you a reliable, ordered byte stream with retransmission and congestion control; it costs a handshake and some latency. UDP sends independent datagrams with no delivery guarantee, which suits games, voice and DNS where late data is useless anyway."
+      ]
+     }
+    }
+   },
+   "c2-n10": {
+    "id": "c2-n10",
+    "parent": "c2-n9",
+    "children": [
+     "c2-n11"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715531634.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Summarise what a CDN does."
+      ]
+     }
+    }
+   },
+   "c2-n11": {
+    "id": "c2-n11",
+    "parent": "c2-n10",
+    "children": [
+     "c2-n12"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715532015.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "A content delivery network keeps copies of your static files on servers close to users, so pages load faster and your origin server handles less traffic. Most also absorb traffic spikes and some attacks."
+      ]
+     }
+    }
+   },
+   "c2-n12": {
+    "id": "c2-n12",
+    "parent": "c2-n11",
+    "children": [
+     "c2-n13"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715532086.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "What should I pack for a weekend hiking trip?"
+      ]
+     }
+    }
+   },
+   "c2-n13": {
+    "id": "c2-n13",
+    "parent": "c2-n12",
+    "children": [
+     "c2-n14"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715532111.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Layers rather than one heavy jacket, a waterproof shell, two litres of water, snacks with salt, a headlamp, a basic first-aid kit, a map that works offline, and broken-in boots. Check the forecast the night before and tell someone your route."
+      ]
+     }
+    }
+   },
+   "c2-n14": {
+    "id": "c2-n14",
+    "parent": "c2-n13",
+    "children": [
+     "c2-n15"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715532161.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Any tips for writing clearer emails?"
+      ]
+     }
+    }
+   },
+   "c2-n15": {
+    "id": "c2-n15",
+    "parent": "c2-n14",
+    "children": [
+     "c2-n16"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715532419.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Put the ask in the first two lines, then the context. One topic per email. Use the subject line as a summary, for example 'Decision needed by Friday: vendor choice'. Cut hedging words, and end with the next step and who owns it."
+      ]
+     }
+    }
+   },
+   "c2-n16": {
+    "id": "c2-n16",
+    "parent": "c2-n15",
+    "children": [
+     "c2-n17"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715532688.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "What invoice number format did we decide on?"
+      ]
+     }
+    }
+   },
+   "c2-n17": {
+    "id": "c2-n17",
+    "parent": "c2-n16",
+    "children": [
+     "c2-n18"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715532798.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "The format is INV-2024-0001, with the counter resetting every January. Keep the per-year sequence table so numbers stay unique."
+      ]
+     }
+    }
+   },
+   "c2-n18": {
+    "id": "c2-n18",
+    "parent": "c2-n17",
+    "children": [
+     "c2-n19"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715533167.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "What does `git rebase -i` do?"
+      ]
+     }
+    }
+   },
+   "c2-n19": {
+    "id": "c2-n19",
+    "parent": "c2-n18",
+    "children": [
+     "c2-n20"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715533473.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "It opens an editor listing your recent commits so you can reorder, squash, edit or drop them before they are replayed onto the new base. It rewrites history, so avoid it on branches other people have already pulled."
+      ]
+     }
+    }
+   },
+   "c2-n20": {
+    "id": "c2-n20",
+    "parent": "c2-n19",
+    "children": [
+     "c2-n21"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715533589.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "How do I stay focused when working from home?"
+      ]
+     }
+    }
+   },
+   "c2-n21": {
+    "id": "c2-n21",
+    "parent": "c2-n20",
+    "children": [
+     "c2-n22"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715533838.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Keep a fixed start ritual, work in 50-minute blocks with real breaks, and keep your phone in another room. A written plan for the day with three priorities beats a long to-do list. Close chat apps during deep-work blocks."
+      ]
+     }
+    }
+   },
+   "c2-n22": {
+    "id": "c2-n22",
+    "parent": "c2-n21",
+    "children": [
+     "c2-n23"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715534118.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Stripe events are arriving twice. Where is my webhook and what should I check?"
+      ]
+     }
+    }
+   },
+   "c2-n23": {
+    "id": "c2-n23",
+    "parent": "c2-n22",
+    "children": [
+     "c2-n24"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715534235.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Your webhook is /hooks/stripe. Stripe retries until it gets a 2xx, so store each event id and skip ones you've already processed; also check the signature with the raw body."
+      ]
+     }
+    }
+   },
+   "c2-n24": {
+    "id": "c2-n24",
+    "parent": "c2-n23",
+    "children": [
+     "c2-n25"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715534629.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Is it worth learning SQL window functions?"
+      ]
+     }
+    }
+   },
+   "c2-n25": {
+    "id": "c2-n25",
+    "parent": "c2-n24",
+    "children": [
+     "c2-n26"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715534716.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Yes. Window functions such as ROW_NUMBER, LAG and running SUMs replace many self-joins and subqueries, and they make reports on rankings, gaps and moving averages short and fast."
+      ]
+     }
+    }
+   },
+   "c2-n26": {
+    "id": "c2-n26",
+    "parent": "c2-n25",
+    "children": [
+     "c2-n27"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715534950.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "How do I reverse a list in Python?"
+      ]
+     }
+    }
+   },
+   "c2-n27": {
+    "id": "c2-n27",
+    "parent": "c2-n26",
+    "children": [
+     "c2-n28"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715535299.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Use `items.reverse()` to reverse in place, or `items[::-1]` to get a reversed copy. For large lists the in-place version avoids an extra allocation. If you only need to iterate backwards, `reversed(items)` returns an iterator and copies nothing."
+      ]
+     }
+    }
+   },
+   "c2-n28": {
+    "id": "c2-n28",
+    "parent": "c2-n27",
+    "children": [
+     "c2-n29"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1715535515.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "What VAT rate should the PDF show?"
+      ]
+     }
+    }
+   },
+   "c2-n29": {
+    "id": "c2-n29",
+    "parent": "c2-n28",
+    "children": [],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1715535594.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Show 21% VAT, as you set for your customers, with the net amount, the VAT amount and the total on separate lines."
+      ]
+     }
+    }
+   }
+  },
+  "current_node": "c2-n29"
+ }
+]

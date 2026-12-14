@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benchmarks · Salience Protocol</title>
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/logo-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/protocol.css?v=18">
+</head>
+<body>
+<header class="nav solid" id="nav"><div class="wrap"><a class="logo" href="index.html"><img src="assets/logo-64.png" alt="" width="30" height="30">Salience</a><nav><a href="chat.html" class="navprod">Salience Chat</a><a href="index.html#protocol">Protocol</a><a href="index.html#chamber">Live chamber</a><a href="index.html#proof">Proof</a><a href="agent.html">Agent CLI</a><a href="docs.html">Docs</a><a href="benchmarks.html" class="on">Benchmarks</a><a href="get-started.html">Get started</a></nav><a class="btn sm primary" href="demo/index.html">Analyse my chats</a></div></header>
+<main class="page"><div class="wrap"><aside class="toc"><a href="#1-memory-benchmark-longmemeval-held-out">1. Memory benchmark (LongMemEval, held-out)</a><a href="#reliability-how-often-does-each-method-m">Reliability: how often does each method miss completely?</a><a href="#2-real-coding-session-held-out">2. Real coding session (held-out)</a><a href="#3-rebuild-a-real-project-from-its-prompt">3. Rebuild a real project from its prompts</a><a href="#what-we-do-not-claim">What we do not claim</a></aside><article class="prose">
+
+<div class="eyebrow">Benchmarks · measured with formula 0.2.0 (0.2.1 adds safety fixes only)</div>
+<h1 style="max-width:22ch">Every number, including the ones that didn't go our way.</h1>
+<p class="lead">Our pre-registered bar: salience must beat <b>the best retrieval (RAG) baseline by at least 5 points at the same number of tokens</b>, on data that was never used for tuning. <b>That bar is not met yet.</b> So far we have compared against keyword search (BM25) only: +3.5 to +4.4 points. The vector-search baseline has not been run. Beating "most recent messages" is easy and we don't count it as a win.</p>
+
+<div class="band" style="margin-top:30px">
+<h2 id="1-memory-benchmark-longmemeval-held-out">1. Memory benchmark (LongMemEval, held-out)</h2>
+<p>91 test questions whose answers are buried in long multi-session chat histories. "Turn recall" = share of the
+evidence turns that made it into the context. Tuning used a separate development split only.</p>
+<table>
+<tr><th>Budget</th><th class="n">Keyword search</th><th class="n">Salience</th><th class="n">Difference (95% CI)</th><th>Verdict</th></tr>
+<tr><td>2,000 tokens</td><td class="n">86.5%</td><td class="n">89.9%</td><td class="n">+3.5 pts [−0.9, +8.1]</td><td><span class="tag">not significant</span></td></tr>
+<tr><td>4,000 tokens</td><td class="n">90.1%</td><td class="n">94.5%</td><td class="n">+4.4 pts [+1.1, +8.4]</td><td><span class="tag good">win</span></td></tr>
+<tr><td>8,000 tokens</td><td class="n">93.1%</td><td class="n">96.7%</td><td class="n">+3.6 pts [+0.7, +7.6]</td><td><span class="tag good">win</span></td></tr>
+</table>
+<p class="note">Most recent messages at the same budget: 1–9%.  Gains come from questions that span several
+sessions and questions about time and order; single-session questions are a tie (both ≈95–100%). Requiring <i>all</i>
+evidence in context, the difference is +3 to +4 points but not yet significant.</p>
+</div>
+
+<div class="band" id="misses">
+<h2 id="reliability-how-often-does-each-method-m">Reliability: how often does each method miss completely?</h2>
+<p>Averages hide the worst cases. Here we count the questions where a method got <i>none</i> of the evidence, or less than half of it.</p>
+<table>
+<tr><th>Test</th><th>Budget</th><th class="n">Keyword search: missed all</th><th class="n">Salience: missed all</th><th class="n">Keyword search: &lt; 50%</th><th class="n">Salience: &lt; 50%</th></tr>
+<tr><td>LongMemEval held-out (91 questions)</td><td>2,000</td><td class="n">7</td><td class="n">3</td><td class="n">9</td><td class="n">7</td></tr>
+<tr><td></td><td>4,000</td><td class="n">4</td><td class="n">1</td><td class="n">6</td><td class="n">2</td></tr>
+<tr><td></td><td>8,000</td><td class="n">3</td><td class="n"><b>0</b></td><td class="n">4</td><td class="n">1</td></tr>
+<tr><td>Real coding session (59 questions)</td><td>16,000</td><td class="n">0</td><td class="n">0</td><td class="n">7</td><td class="n">7</td></tr>
+</table>
+<p class="note">On the memory benchmark salience misses completely far less often. On the real coding session the worst cases are the
+same; salience was better on 18 questions, keyword search on 14, and 27 were tied. The counts are small; read them as a signal, not proof.</p>
+<h3 style="margin-top:30px">Short follow-ups ("ok", "?", "go ahead with 3–6", "fix that")</h3>
+<p>98 short follow-up prompts mined from 9 real coding-agent sessions not used for tuning, 8,000-token budget. They point at the previous
+reply but share almost no words with it, which is where relevance-only selection is weakest.</p>
+<table>
+<tr><th>Method</th><th class="n">Previous reply kept</th><th class="n">Previous reply missed entirely</th><th class="n">Reply details kept</th></tr>
+<tr><td>Most recent</td><td class="n">79%</td><td class="n">20</td><td class="n">69%</td></tr>
+<tr><td>Keyword search</td><td class="n">26%</td><td class="n">55</td><td class="n">59%</td></tr>
+<tr><td>Keyword search + pinning</td><td class="n">38%</td><td class="n">46</td><td class="n">65%</td></tr>
+<tr><td>Salience</td><td class="n">38%</td><td class="n">44</td><td class="n">65%</td></tr>
+<tr><td>Salience + pinning</td><td class="n">46%</td><td class="n">37</td><td class="n">67%</td></tr>
+</table>
+<p class="note">The fair comparison is pinning on both sides: salience + pinning vs keyword search + pinning gains +7.8 points of the previous reply kept [+1.7, +14.6] and +1.8 points of reply details (not significant). Against keyword search without pinning the gap is larger (+19.6), but that mixes in the effect of pinning itself. But it still loses the previous reply in 37 of 98 cases, and "most recent" does much better on that. The reason:
+pinning keeps the newest <i>items</i>, and in agent sessions those are often tool output that came after the reply. Pinning the latest
+reply itself is the next fix; it will be checked on development data first.</p>
+</div>
+
+<div class="band">
+<h2 id="2-real-coding-session-held-out">2. Real coding session (held-out)</h2>
+<p>A 3.6-million-token Claude Code session from a real project, never used for tuning. 60 questions replayed at a
+16,000-token budget. Score: reply support (the specific details the real reply reused, still present in the context).</p>
+<table>
+<tr><th>Version</th><th class="n">Most recent</th><th class="n">Keyword search</th><th class="n">Salience</th><th class="n">Salience tokens</th></tr>
+<tr><td>0.1.1 (before tuning)</td><td class="n">71%</td><td class="n">72%</td><td class="n">67%</td><td class="n">11,184</td></tr>
+<tr><td>0.2.0 (tuned)</td><td class="n">71%</td><td class="n">72%</td><td class="n">73%</td><td class="n">15,886</td></tr>
+</table>
+<p class="note">Salience minus keyword search: 0.1.1 −5.6 points [−11.8, 0.0], a loss; 0.2.0 +0.7 points [−2.8, +4.1], a tie. Tuning removed the loss but did not create a win on real coding sessions. Full history for these questions averaged 1.9 million tokens per question.</p>
+</div>
+
+<div class="band" id="rebuild">
+<h2 id="3-rebuild-a-real-project-from-its-prompt">3. Rebuild a real project from its prompts</h2>
+<p>The strictest test: take a finished project (a set of smart contracts with tests, built in 8 prompts),
+copy its starting state twice, and replay the same 8 prompts with an AI coding agent:</p>
+<ul>
+<li><b>Arm A</b> — one normal continuous agent session.</li>
+<li><b>Arm B</b> — every prompt starts a fresh session; the only memory is what salience selects (16k tokens).</li>
+</ul>
+<table>
+<tr><th></th><th>Original</th><th>Arm A (normal)</th><th>Arm B (salience)</th><th>Arm B, fixed</th></tr>
+<tr><td>Same features as the original</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+<tr><td>Tests</td><td>41/42*</td><td>48/48</td><td>46/46</td><td>41/41</td></tr>
+<tr><td>Final step "go ahead with 3–6"</td><td>✅</td><td>✅</td><td><span class="tag bad">wrong items</span></td><td><span class="tag good">correct items</span></td></tr>
+<tr><td>Context tokens</td><td>—</td><td>23.6M</td><td>7.6M (−68%)</td><td>10.6M (−55%)</td></tr>
+<tr><td>Cost</td><td>—</td><td>$11.52</td><td>$9.69 (−16%)</td><td>$11.57 (+0.4%)</td></tr>
+</table>
+<p class="note">* the one failure needs a public RPC endpoint that rate-limited us; it is not a code failure.</p>
+<div class="honest" style="margin-top:14px">
+<p style="margin:0"><b>What went wrong, and the fix.</b> The last prompt, "go ahead with 3–6", has almost no words to match.
+Salience scored the review that listed the findings too low, so arm B didn't know what 3–6 meant and fixed a different list.
+Since then the newest exchanges are always kept (<code>pin_last</code>). We also found that earlier memory was being
+copied into later memory, wasting budget. Re-run from scratch with both fixes, arm B understood "3–6" and fixed the right items. But this run cost the same as the normal session: its tokens fell 55%, yet it wrote more to the prompt cache (0.75M vs 0.39M tokens) and produced more output. One run per arm, so expect run-to-run variation.</p>
+</div>
+<p class="note" style="margin-top:12px">Why −68% tokens became only −16% cost: the normal session re-reads its context from the prompt cache at a
+tenth of the price, while each fresh salience session pays to write a new cache. Token savings overstate dollar savings
+whenever caching is on.</p>
+</div>
+
+<div class="band">
+<h2 id="what-we-do-not-claim">What we do not claim</h2>
+<ul>
+<li>That salience passes our own pre-registered bar. It does not yet: the vector-search baseline has not been run, and the gains over keyword search are below 5 points.</li>
+<li>That salience beats keyword search by a lot. It is a modest, measured improvement on top of it.</li>
+<li>A headline token saving above 55%. The −68% run got the last step wrong.</li>
+<li>Results on one rebuilt project generalise. We need more projects before a general claim.</li>
+<li>Dollar savings equal token savings. With prompt caching they are much smaller.</li>
+</ul>
+</div>
+
+</article></div></main>
+<footer><div class="wrap"><span>Salience Protocol · research preview · Apache-2.0</span><span><a href="index.html">Home</a> · <a href="chat.html">Salience Chat</a> · <a href="docs.html">Docs</a> · <a href="benchmarks.html">Benchmarks</a> · <a href="agent.html">Agent CLI</a> · <a href="demo/index.html">Analyser</a> · <a href="get-started.html">Get started</a> · <a href="privacy.html">Privacy</a></span></div></footer>
+</body>
+</html>

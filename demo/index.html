@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat history analyzer</title>
+<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+<meta name="claude:search" content="Upload a ChatGPT or Claude chat export, JSONL message logs or pasted text, and see how much of your history an AI actually needed. Each past question is replayed with full history, the most recent messages, keyword search and salience selection, comparing tokens, cost and whether the details the real reply used were still in context. Runs in the browser with Python (Pyodide); nothing is uploaded.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a lab instrument for your own chats, precise, calm, private by default
+   IDEA a context "diff": one conversation as a strip, with a lane per strategy showing what it would send
+   PICTURE the upload panel first (the working thing), then the conversation map with four lanes and the needed details marked
+   COLOUR white ground, ink #0b0b10, signal green #00a862 for salience, slate for recent, blue for keyword search, red only for risk
+   TYPE Space Grotesk 500/700 display + Inter text
+   LAYOUT green band: title, upload panel and settings side by side; results: figures row, questions list left, detail right; stacks under 900px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e8f2ec);--mute:light-dark(#5d6470,#93a39a);--line:light-dark(#e3e6ea,#1d2e25);--soft:light-dark(#f4f6f8,#0d1c14);--g:light-dark(#00a862,#2bd48a);--gband:light-dark(#00a862,#0b5c3a);--mist:light-dark(#eafaf2,#0e2419);--rec:light-dark(#5b6472,#8d98a8);--kw:light-dark(#2f6fde,#6b9cf0);--full:light-dark(#d4d8de,#2b3a33);--risk:light-dark(#d93025,#ff6b5e);--panel:light-dark(#ffffff,#0a1a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,46px)}
+h2{font-size:clamp(24px,3vw,34px)}
+h3{font-size:19px;line-height:1.25}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--gband);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.top p{max-width:60ch}
+.brand{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:17px;margin-bottom:20px}
+.panel{background:var(--panel);color:var(--ink);border-radius:14px;padding:clamp(16px,2.4vw,26px);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:22px 16px;text-align:center;cursor:pointer;display:block}
+.drop.over,.drop:hover{border-color:var(--g);background:var(--mist)}
+.drop b{font-family:"Space Grotesk",sans-serif;font-size:20px;display:block}
+textarea{width:100%;min-height:110px;font:14px/1.5 Inter,sans-serif;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);color:var(--ink);margin-top:12px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+label.f{font-size:14px;color:var(--mute);display:grid;gap:4px}
+select,input[type=number],input[type=search]{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn.p{background:var(--g);border-color:var(--g);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,.chip:focus-visible,.req:focus-visible,tr.it:focus-visible,.cell:focus-visible,.drop:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.top .btn.l{border-color:#fff;color:#fff}
+.note{font-size:13px;color:var(--mute)}
+.top .note{color:#fff;opacity:.88}
+.top .panel .note{color:var(--mute);opacity:1}
+.how{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+.how li{padding-left:22px;position:relative}
+.how li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:2px;background:#fff}
+.prog{margin-top:14px;display:none}
+.prog.on{display:block}
+.track{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}
+.track i{display:block;height:100%;background:var(--g);width:0;transition:width .2s}
+.err{color:var(--risk);font-weight:600;margin-top:10px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:0 24px;margin:22px 0 6px;border-top:1px solid var(--line)}
+.fig1{padding:14px 0 6px}
+.fig1 .k{font-size:14px;color:var(--mute)}
+.fig1 .v{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(26px,2.6vw,34px);line-height:1.15}
+.fig1 .d{font-size:14px;color:var(--mute)}
+.cmp{display:grid;gap:8px;margin:18px 0 8px;max-width:760px}
+.cmp .r{display:grid;grid-template-columns:9em minmax(0,1fr) 4.2em 6.4em;gap:10px;align-items:center;font-size:14px}
+.cmp .b{height:14px;border-radius:4px}
+.cmp .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:520px){.cmp .r{grid-template-columns:6.5em minmax(0,1fr) 3.4em 4.8em;font-size:13px}}
+.caveat{background:var(--soft);border-radius:10px;padding:14px 16px;font-size:14px;margin:16px 0}
+.main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start;margin-top:26px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.list{border:1px solid var(--line);border-radius:10px;max-height:calc(100svh - 120px);overflow:auto;position:sticky;top:16px}
+@media(max-width:900px){.list{position:static;max-height:360px}}
+.lh{display:flex;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute);position:sticky;top:0;background:var(--bg);z-index:1}
+.req{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;padding:12px 14px;cursor:pointer}
+.req:hover{background:var(--soft)}
+.req[aria-current=true]{background:var(--mist);box-shadow:inset 4px 0 0 var(--g)}
+.req .c{font-size:12px;color:var(--mute)}
+.req .t{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.req .m{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px;gap:8px}
+.ok{color:var(--g);font-weight:600}.no{color:var(--risk);font-weight:600}
+.arms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:16px 0 8px;border-top:1px solid var(--line)}
+@media(max-width:600px){.arms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.arm{padding:12px 10px 6px 0}
+.arm .k{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.arm .v{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:26px;white-space:nowrap}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.lane{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:10px;margin-bottom:6px}
+.lane .ln{font-size:14px;color:var(--mute);text-align:right}
+.cells{display:flex;gap:1px;height:28px}
+.lane.ev .cells{height:10px}
+.cell{flex:1 1 0;border-radius:3px;background:var(--soft);border:0;padding:0;cursor:pointer}
+.cell.on{background:var(--c)}
+.cell.risk{background:repeating-linear-gradient(45deg,var(--risk) 0 3px,transparent 3px 6px)}
+.lane.ev .cell{background:transparent;cursor:default}
+.lane.ev .cell.evm{background:var(--ink)}
+.cell.sel{outline:2px solid var(--ink);outline-offset:1px}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-left:calc(7.5em + 10px)}
+.reply{border-left:4px solid var(--line);padding:6px 0 6px 14px;margin:16px 0;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto}
+mark{background:var(--mist);color:var(--ink);border-bottom:2px solid var(--g);padding:0 2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px;align-items:center}
+.chip{font:500 14px Inter,sans-serif;min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools input{flex:1 1 12em;width:auto}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:500;color:var(--mute);text-align:left;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.it{cursor:pointer}
+tr.it:hover td{background:var(--soft)}
+tr.it.open td{background:var(--mist)}
+.txt{max-width:44ch;overflow-wrap:anywhere}
+.tag{font-size:12px;padding:1px 7px;border-radius:10px;border:1px solid var(--line);white-space:nowrap;margin-right:4px}
+.tag.e{border-color:var(--ink);font-weight:600}.tag.r{border-color:var(--risk);color:var(--risk)}
+.det td{background:var(--soft);padding:14px 12px 18px}
+.fx{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:4px 10px;align-items:center;font-size:13px;max-width:560px}
+.fx i{display:block;height:8px;border-radius:4px;background:var(--g)}
+.fx .tr{background:var(--line);border-radius:4px}
+.fx .nn{grid-column:2/4;color:var(--mute);margin-bottom:4px}
+.full{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;max-height:260px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+pre{background:var(--soft);border-radius:8px;padding:12px;overflow-x:auto;font-size:13px}
+@media(max-width:600px){.lane{grid-template-columns:5.5em minmax(0,1fr)}.axis{margin-left:calc(5.5em + 10px)}.hide-s{display:none}table{font-size:13px}th,td{padding:7px 5px}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&family=Inter:wght@400;500&family=IBM+Plex+Mono&display=swap" rel="stylesheet"><style>:root{color-scheme:dark;--bg:#05060a;--g:#ffb347;--gband:#160e09;--mist:#1d150f;--kw:#8aa0ff;--panel:#0a0c12;--soft:#0f121a;--line:#ffffff1c}body{background:#05060a!important;color:#f1efe9}h1,h2,h3,.brand,.drop b,.fig1 .v,.arm .v{font-family:"Space Grotesk",Inter,system-ui,sans-serif!important;letter-spacing:-.03em}</style>
+</head>
+<body>
+<div style="font:13px/1.4 'IBM Plex Mono',monospace;padding:12px 20px;border-bottom:1px solid #ffffff1c;background:#05060a;color:#a9a8b3"><a href="../index.html" style="color:#ffb347;text-decoration:none">← Salience Protocol</a> &nbsp;·&nbsp; <a href="../docs.html#analyser" style="color:inherit">How this works</a> &nbsp;·&nbsp; <a href="../index.html#savings" style="color:inherit">Savings calculator (with caching)</a> &nbsp;·&nbsp; <a href="../privacy.html" style="color:inherit">Privacy</a></div>
+<header class="band top">
+  <div class="wrap hero">
+    <div>
+      <div class="brand"><img src="../assets/logo-64.png" alt="" width="26" height="26" style="vertical-align:-7px;margin-right:8px">salience · chat history analyzer</div>
+      <h1>How much of your chat history did the AI actually need?</h1>
+      <p>Upload a chat export. Every past question is replayed four ways, and you see how many tokens each sends and whether the details the real reply used were still there.</p>
+      <ul class="how">
+        <li><b>Full history:</b> everything earlier in the chat.</li>
+        <li><b>Most recent:</b> the newest messages that fit the budget, as most chat apps do.</li>
+        <li><b>Keyword search:</b> the messages that best match the question's words (BM25).</li>
+        <li><b>Salience:</b> scored on relevance, importance, actionability, affinity, novelty and persistence, with decay and risk.</li>
+      </ul>
+      <p class="note">Runs in your browser with Python (Pyodide). Your file is never uploaded anywhere.</p>
+    </div>
+    <div class="panel" id="panel">
+      <label class="drop" id="drop" tabindex="0" for="file"><b>Drop your chat export here</b><span class="note">or click to choose a file · ChatGPT or Claude conversations.json, JSONL logs, or a .txt transcript</span></label>
+      <input id="file" type="file" accept=".json,.jsonl,.txt,.md,application/json,text/plain" hidden>
+      <textarea id="paste" placeholder="…or paste a conversation, one speaker per line:&#10;User: We land at 09:40 on TP1351.&#10;Assistant: Noted.&#10;User: …"></textarea>
+      <div class="row">
+        <label class="f" for="budget">History budget<select id="budget"><option value="500">500 tokens</option><option value="1000">1,000 tokens</option><option value="2000" selected>2,000 tokens</option><option value="4000">4,000 tokens</option><option value="8000">8,000 tokens</option></select></label>
+        <label class="f" for="price">Input price, $ per 1M tokens<input id="price" type="number" min="0" step="0.1" value="3"></label>
+        <label class="f" for="maxq">Questions to replay (max)<select id="maxq"><option>40</option><option selected>120</option><option>300</option></select></label>
+      </div>
+      <div class="acts">
+        <button class="btn p" id="go" type="button">Analyse</button>
+        <button class="btn" id="sample" type="button">Try a fictional sample</button>
+        <span class="note" id="fname"></span>
+      </div>
+      <div class="prog" id="prog"><div class="track"><i id="bar"></i></div><p class="note" id="pmsg">Starting…</p></div>
+      <div class="err" id="err" role="alert"></div>
+      <p class="note" style="margin-bottom:0">Exports: in ChatGPT, Settings → Data controls → Export data. In Claude, Settings → Privacy → Export data. Use the conversations.json file inside the zip.</p>
+    </div>
+  </div>
+</header>
+
+<main class="band" id="results" hidden>
+  <div class="wrap">
+    <h2 id="headline"></h2>
+    <p class="note" id="scope"></p>
+    <div class="figs" id="figs"></div>
+    <h3 style="margin-top:22px">Details the real reply used, still in the context</h3>
+    <div class="cmp" id="cmp"></div>
+    <div class="caveat" id="caveat"></div>
+    <p class="note" style="margin-top:10px">Cost figures here count history tokens at the full input price. If your provider caches prompts, real savings are smaller: use the <a href="../index.html#savings">savings calculator</a>.</p>
+    <div class="main">
+      <nav class="list" aria-label="Replayed questions"><div class="lh"><span id="lcount"></span><span>details kept</span></div><div id="reqs"></div></nav>
+      <section id="detail" aria-live="polite"></section>
+    </div>
+  </div>
+</main>
+
+<section class="band" style="background:var(--soft)">
+  <div class="wrap">
+    <h3>Run it on your own machine instead</h3>
+    <p>The same Python code runs from the command line, and this page opens the JSON it writes (drop it on the upload box).</p>
+    <pre id="cmd">python -m salience.chats conversations.json --budget 2000 --json chat-report.json</pre>
+    <p class="note">How "details kept" is measured: real chats have no answer key, so the app takes the specific details the real reply reused from earlier in the chat (numbers, names, identifiers and words from the same earlier message) and checks whether each strategy's context still contains them. It is a proxy for whether the model could have written that reply, not a grade of answer quality.</p>
+  </div>
+</section>
+
+<script>
+{
+const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => n == null ? "–" : Math.round(n).toLocaleString("en-US");
+const pct = x => x == null ? "–" : Math.round(x * 100) + "%";
+const ARMS = [["full","Full history","var(--full)"],["recent","Most recent","var(--rec)"],["bm25","Keyword search","var(--kw)"],["salience","Salience","var(--g)"]];
+const W = {relevance:.35, importance:.20, actionability:.15, affinity:.10, novelty:.10, persistence:.10};
+let D = null, cur = 0, filt = "all", q = "", openId = null, worker = null, ready = null, pending = null;
+
+const WORKER_SRC = `
+self.onmessage = async (e) => {
+  const m = e.data;
+  try {
+    if (m.type === "init") {
+      importScripts(m.url + "pyodide.js");
+      self.py = await loadPyodide({ indexURL: m.url });
+      for (const [path, src] of m.files) {
+        const full = "/home/pyodide/" + path;
+        self.py.FS.mkdirTree(full.slice(0, full.lastIndexOf("/")));
+        self.py.FS.writeFile(full, src);
+      }
+      self.py.runPython("import sys; sys.path.insert(0, '/home/pyodide'); import salience.chats");
+      postMessage({ type: "ready" });
+    } else if (m.type === "run") {
+      self.py.globals.set("RAW", m.raw);
+      self.py.globals.set("NAME", m.name);
+      self.py.globals.set("progress", (i, n) => postMessage({ type: "progress", i, n }));
+      const out = self.py.runPython("import salience.chats as C\\nC.analyze_text(RAW, NAME, budget=" + (m.budget|0) + ", price=" + Number(m.price) + ", max_requests=" + (m.max|0) + ", progress=progress)");
+      postMessage({ type: "done", json: out });
+    }
+  } catch (err) { postMessage({ type: "error", message: String(err && err.message || err).slice(-600) }); }
+};`;
+
+function status(msg, frac) { $("#prog").classList.add("on"); $("#pmsg").textContent = msg; if (frac != null) $("#bar").style.width = Math.round(frac * 100) + "%"; }
+function fail(msg) { $("#err").textContent = msg; $("#go").disabled = $("#sample").disabled = false; }
+
+function boot() {
+  if (ready) return ready;
+  ready = (async () => {
+    status("Loading the salience engine (Python in your browser, about 10 MB the first time)…", .03);
+    const list = await (await fetch("py/files.json")).json();
+    const files = await Promise.all(list.map(async p => [p, await (await fetch("py/" + p)).text()]));
+    worker = new Worker(URL.createObjectURL(new Blob([WORKER_SRC], {type: "text/javascript"})));
+    worker.onmessage = e => {
+      const m = e.data;
+      if (m.type === "progress") status(`Replaying question ${m.i} of ${m.n}…`, .15 + .85 * m.i / m.n);
+      else if (m.type === "done") { pending?.res(m.json); pending = null; }
+      else if (m.type === "error") { (pending ? pending.rej : r => fail(r.message))(new Error(m.message)); pending = null; }
+      else if (m.type === "ready") pending?.res("ready");
+    };
+    await new Promise((res, rej) => { pending = {res, rej}; worker.postMessage({type: "init", url: PYODIDE, files}); });
+    pending = null;
+  })();
+  ready.catch(() => { ready = null; });
+  return ready;
+}
+
+async function analyse(raw, name) {
+  $("#err").textContent = ""; $("#go").disabled = $("#sample").disabled = true;
+  try {
+    let pre = null;
+    try { pre = JSON.parse(raw); } catch {}
+    if (pre && pre.summary && Array.isArray(pre.results)) { show(pre, name); return; }   // a report from the command line
+    await boot();
+    status("Reading conversations…", .12);
+    const json = await new Promise((res, rej) => { pending = {res, rej}; worker.postMessage({type: "run", raw, name, budget: $("#budget").value, price: $("#price").value, max: $("#maxq").value}); });
+    show(JSON.parse(json), name);
+  } catch (e) {
+    fail(/pyodide|importScripts|NetworkError|Failed to fetch|wasm/i.test(e.message)
+      ? "Couldn't start Python in this browser (" + e.message.slice(0, 160) + "). Run the command at the bottom of the page instead, then drop the JSON it writes here."
+      : "Analysis failed: " + e.message);
+  } finally { $("#go").disabled = $("#sample").disabled = false; }
+}
+
+function show(d, name) {
+  const s = d.summary || {};
+  if (!s.requests) { fail("No replayable questions found. A question needs earlier messages before it (at least 4) and an assistant reply after it. Check the file is a chat export."); $("#prog").classList.remove("on"); return; }
+  for (const r of d.results) {
+    const sets = {recent: new Set(r.recent_ids || []), bm25: new Set(r.bm25_ids || []), salience: new Set((r.kept || []).map(x => x.id))};
+    const ev = (r.evidence || []).map(t => new RegExp("(?<![a-z0-9])" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![a-z0-9])", "i"));
+    r.items = [...(r.kept || []).map(x => ({...x})), ...(r.dropped || []).map(x => ({...x}))]
+      .map(x => ({...x, inS: sets.salience.has(x.id), inR: sets.recent.has(x.id), inK: sets.bm25.has(x.id), ev: ev.some(re => re.test(x._text || ""))}))
+      .sort((a, b) => { const x = a.id.slice(1).split("#").map(Number), y = b.id.slice(1).split("#").map(Number); return (x[0] - y[0]) || ((x[1] || 0) - (y[1] || 0)); });
+  }
+  // scored questions first, longest history first: that is where the strategies differ
+  d.results.sort((a, b) => ((b.evidence || []).length > 0) - ((a.evidence || []).length > 0) || b.tokens.full - a.tokens.full);
+  D = d; cur = 0; openId = null; filt = "all"; q = "";
+  $("#prog").classList.remove("on"); $("#results").hidden = false;
+  header(name); list(); detail();
+  $("#results").scrollIntoView({behavior: "smooth"});
+}
+
+function header(name) {
+  const s = D.summary, a = s.avg_tokens, r = s.evidence_recall || {};
+  const cut = 1 - a.salience / a.full, best = ["recent","bm25","salience"].reduce((m, k) => (r[k] ?? -1) > (r[m] ?? -1) ? k : m, "recent");
+  const lab = {recent: "most recent", bm25: "keyword search", salience: "salience"};
+  $("#headline").textContent = r.salience == null
+    ? `Salience would send ${pct(cut)} fewer history tokens than full history`
+    : `Salience kept ${pct(r.salience)} of the details replies used, with ${pct(cut)} fewer tokens than full history` + (best !== "salience" ? `; ${lab[best]} kept ${pct(r[best])}` : "");
+  $("#scope").textContent = `${name} · ${fmt(s.conversations)} conversations · ${fmt(s.messages)} messages (about ${fmt(s.history_tokens_total)} tokens) · ${fmt(s.requests)} of ${fmt(s.questions_available)} questions replayed, longest histories first · budget ${fmt(s.budget)} tokens`;
+  const c = s.projected_input_cost_per_1k_requests || {};
+  const figs = [
+    ["History tokens per question", `${fmt(a.full)} → ${fmt(a.salience)}`, `full history → salience · most recent ${fmt(a.recent)} · keyword ${fmt(a.bm25)}`],
+    ["Input cost per 1,000 questions", `$${(c.full ?? 0).toFixed(2)} → $${(c.salience ?? 0).toFixed(2)}`, `history only, at $${s.price_per_mtok_input} per million input tokens`],
+    ["Questions where history exceeds the budget", `${fmt(s.requests_where_history_exceeds_budget)} of ${fmt(s.requests)}`, `only these force a choice; shorter chats fit whole`],
+    ["Kept out of the prompt", `${fmt(s.risk_blocked_items)} unsafe · ${fmt(s.duplicates_found)} repeats`, `prompt-injection patterns and near-duplicate messages`],
+  ];
+  $("#figs").innerHTML = figs.map(f => `<div class="fig1"><div class="k">${esc(f[0])}</div><div class="v">${esc(f[1])}</div><div class="d">${esc(f[2])}</div></div>`).join("");
+  $("#cmp").innerHTML = ARMS.map(([k, n, col]) => `<div class="r"><span>${n}</span><span class="b" style="width:${(r[k] ?? 0) * 100}%;background:${col}"></span><span class="n"><b>${pct(r[k])}</b></span><span class="n note">${fmt(a[k])} tok</span></div>`).join("");
+  $("#caveat").innerHTML = `Measured on the ${fmt(s.requests_with_support_terms)} questions whose real reply reused specific details from earlier in the chat. Full history keeps them all by definition. ` +
+    (s.requests_where_history_exceeds_budget < s.requests / 3 ? "<b>Most of these chats fit inside the budget</b>, so the strategies barely differ; try a smaller budget or longer conversations. " : "") +
+    `Salience fills the budget with the most useful items, so it may send a little less when the next item doesn't fit. On held-out LongMemEval questions, formula 0.2.0 kept 3–4 more evidence turns per 100 than keyword search at the same budget; this page shows how it does on your chats.`;
+  $("#lcount").textContent = `${D.results.length} questions`;
+}
+
+function list() {
+  const mark = v => v == null ? `<span class="note">–</span>` : `<b class="${v >= 1 ? "ok" : v > 0 ? "" : "no"}">${pct(v)}</b>`;
+  $("#reqs").innerHTML = D.results.map((r, i) => `<button class="req" data-i="${i}" ${i === cur ? 'aria-current="true"' : ""}>
+    <span class="c">${esc(r.conversation || "")}</span><span class="t">${esc(r.task)}</span>
+    <span class="m"><span>${fmt(r.tokens.full)} → ${fmt(r.tokens.salience)} tok</span><span>recent ${mark(r.evidence_recall?.recent)} · kw ${mark(r.evidence_recall?.bm25)} · sal ${mark(r.evidence_recall?.salience)}</span></span></button>`).join("");
+}
+
+function highlight(text, terms) {
+  // match on the raw text, escape the pieces: escaping first would let "39" match inside "&#39;"
+  text = String(text ?? "");
+  if (!(terms || []).length) return esc(text);
+  const re = new RegExp("(?<![a-z0-9])(" + terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")(?![a-z0-9])", "gi");
+  let out = "", last = 0;
+  for (const m of text.matchAll(re)) { out += esc(text.slice(last, m.index)) + "<mark>" + esc(m[0]) + "</mark>"; last = m.index + m[0].length; }
+  return out + esc(text.slice(last));
+}
+
+function detail() {
+  const r = D.results[cur], er = r.evidence_recall || {};
+  const lanes = [["recent","most recent","var(--rec)","inR"],["bm25","keyword","var(--kw)","inK"],["salience","salience","var(--g)","inS"]];
+  const counts = {all: r.items.length, sal: r.items.filter(x => x.inS).length, onlyS: r.items.filter(x => x.inS && !x.inK).length, onlyK: r.items.filter(x => x.inK && !x.inS).length, ev: r.items.filter(x => x.ev).length};
+  const chips = [["all","All messages"],["sal","Salience sends"],["onlyS","Only salience"],["onlyK","Only keyword"],["ev","Has a needed detail"]];
+  $("#detail").innerHTML = `<p class="note">${esc(r.conversation || "")} · message ${esc(String(r.id).split("#").pop())}</p><h3>${esc(r.task)}</h3>
+    <div class="arms">${ARMS.map(([k, n, col]) => `<div class="arm"><div class="k"><span class="sw" style="background:${col}"></span>${n}</div><div class="v">${fmt(r.tokens[k])}</div><div class="note">tokens · details ${pct(er[k])}</div></div>`).join("")}</div>
+    <div role="group" aria-label="Conversation map">${map(r, lanes)}</div>
+    <div class="axis"><span>oldest</span><span>cell width = tokens</span><span>question</span></div>
+    <p class="note" style="margin:16px 0 0">The real reply${(r.evidence || []).length ? ", with the details it reused from earlier highlighted" : " (no specific earlier details detected, so this question is not scored)"}:</p>
+    <div class="reply">${highlight(r.reply, r.evidence)}</div>
+    <div class="tools">${chips.map(c => `<button class="chip" data-f="${c[0]}" aria-pressed="${filt === c[0]}">${c[1]} ${counts[c[0]]}</button>`).join("")}
+      <input type="search" id="q" placeholder="Search messages" value="${esc(q)}" aria-label="Search messages"></div>
+    <div class="scroll"><table><thead><tr><th>Message</th><th class="n">Tokens</th><th class="n">Salience</th><th>Recent</th><th>Keyword</th><th>Salience</th><th class="hide-s">Why</th></tr></thead><tbody id="rows"></tbody></table></div>`;
+  rows();
+}
+
+// Conversation map. Long histories (an agent session can have thousands of messages) are grouped
+// into about 160 blocks of equal token weight; a block's shade is the share of its tokens a strategy sends.
+function map(r, lanes) {
+  const its = r.items, total = its.reduce((a, x) => a + x.tokens, 0) || 1, nb = Math.min(its.length, 160);
+  const blocks = []; let cur = null, acc = 0;
+  for (const x of its) {
+    const b = Math.min(nb - 1, Math.floor(acc / total * nb)); acc += x.tokens;
+    if (!cur || cur.b !== b) blocks.push(cur = {b, items: [], tok: 0});
+    cur.items.push(x); cur.tok += x.tokens;
+  }
+  const share = (bl, f) => bl.items.reduce((a, x) => a + (x[f] ? x.tokens : 0), 0) / (bl.tok || 1);
+  const grow = bl => Math.max(1, bl.tok);
+  const evLane = `<div class="lane ev"><span class="ln">needed detail</span><div class="cells">${blocks.map(bl => `<span class="cell ${bl.items.some(x => x.ev) ? "evm" : ""}" style="flex-grow:${grow(bl)}"></span>`).join("")}</div></div>`;
+  return evLane + lanes.map(([k, n, col, f]) => `<div class="lane"><span class="ln">${n}</span><div class="cells">${blocks.map(bl => {
+    const sh = share(bl, f), first = bl.items.find(x => x[f]) || bl.items[0], risk = bl.items.some(x => x.risk >= .8);
+    const sel = bl.items.some(x => x.id === openId);
+    return `<button class="cell ${sh > 0 ? "on" : ""} ${risk && !sh ? "risk" : ""} ${sel ? "sel" : ""}" style="flex-grow:${grow(bl)};--c:color-mix(in srgb,${col} ${Math.round(25 + 75 * sh)}%,var(--soft))" data-id="${esc(first.id)}" title="${esc(bl.items[0].id)}${bl.items.length > 1 ? " to " + esc(bl.items[bl.items.length - 1].id) : ""} · ${bl.tok} tokens · ${Math.round(sh * 100)}% sent"></button>`;
+  }).join("")}</div></div>`).join("");
+}
+
+function rows() {
+  const r = D.results[cur], ql = q.toLowerCase();
+  const f = {all: () => true, sal: x => x.inS, onlyS: x => x.inS && !x.inK, onlyK: x => x.inK && !x.inS, ev: x => x.ev}[filt];
+  const items = r.items.filter(x => f(x) && (!ql || (x._text || "").toLowerCase().includes(ql)));
+  const yes = b => b ? `<span class="ok">sent</span>` : `<span class="note">–</span>`;
+  $("#rows").innerHTML = items.length ? items.map(x => {
+    const tags = (x.ev ? `<span class="tag e">needed detail</span>` : "") + (x.flags || []).map(t => `<span class="tag ${/inject|manipul/.test(t) ? "r" : ""}">${esc(t)}</span>`).join("");
+    return `<tr class="it ${x.id === openId ? "open" : ""}" tabindex="0" data-id="${esc(x.id)}"><td class="txt"><b>${esc(x.id)}</b> · ${esc(x.role)}<br>${tags}${highlight((x._text || "").slice(0, 170), r.evidence)}${(x._text || "").length > 170 ? "…" : ""}</td>
+      <td class="n">${fmt(x.tokens)}</td><td class="n">${(x.salience ?? 0).toFixed(2)}</td><td>${yes(x.inR)}</td><td>${yes(x.inK)}</td><td>${yes(x.inS)}</td>
+      <td class="txt note hide-s">${esc(x.inS ? "kept: " + (x.notes?.relevance || "") : (x.reason || "dropped"))}</td></tr>` + (x.id === openId ? more(x, r) : "");
+  }).join("") : `<tr><td colspan="7" class="empty">No messages match this filter.</td></tr>`;
+}
+
+function more(x, r) {
+  const fx = Object.keys(W).map(k => `<span>${k} <span class="note">×${W[k]}</span></span><span class="tr"><i style="width:${(x.factors?.[k] ?? 0) * 100}%"></i></span><span class="n">${(x.factors?.[k] ?? 0).toFixed(2)}</span><span class="nn">${esc(x.notes?.[k] || "")}</span>`).join("");
+  return `<tr class="det"><td colspan="7"><div class="fx">${fx}</div>
+    <p class="note">Decay ${(x.decay ?? 0).toFixed(2)} (${esc(x.notes?.urgency || "")}), not applied to relevance · salience <b>${(x.salience ?? 0).toFixed(3)}</b> · risk ${(x.risk ?? 0).toFixed(2)}${x.inS ? "" : " · " + esc(x.reason || "")}</p>
+    <div class="full">${highlight(x._text, r.evidence)}</div></td></tr>`;
+}
+
+function pick(i) { cur = i; openId = null; filt = "all"; q = ""; list(); detail(); if (innerWidth < 900) $("#detail").scrollIntoView({behavior: "smooth"}); }
+$("#reqs").addEventListener("click", e => { const b = e.target.closest(".req"); if (b) pick(+b.dataset.i); });
+$("#detail").addEventListener("click", e => {
+  const c = e.target.closest(".chip"); if (c) { filt = c.dataset.f; detail(); return; }
+  const cl = e.target.closest("button.cell");
+  if (cl) { openId = cl.dataset.id; filt = "all"; q = ""; detail(); document.querySelector(`tr.it[data-id="${CSS.escape(openId)}"]`)?.scrollIntoView({block: "center", behavior: "smooth"}); return; }
+  const tr = e.target.closest("tr.it"); if (tr) { openId = openId === tr.dataset.id ? null : tr.dataset.id; detail(); }
+});
+$("#detail").addEventListener("keydown", e => { const tr = e.target.closest("tr.it"); if (tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); tr.click(); } });
+$("#detail").addEventListener("input", e => { if (e.target.id === "q") { q = e.target.value; rows(); } });
+
+let chosen = null;
+async function readFile(f) {
+  if (f.size > 250e6) { fail("That file is over 250 MB; run the command-line version instead."); return; }
+  chosen = {name: f.name, raw: await f.text()}; $("#fname").textContent = `${f.name} · ${(f.size / 1e6).toFixed(1)} MB`; $("#paste").value = "";
+}
+$("#file").addEventListener("change", e => e.target.files[0] && readFile(e.target.files[0]));
+const drop = $("#drop");
+drop.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("#file").click(); } });
+["dragenter","dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => e.dataTransfer.files[0] && readFile(e.dataTransfer.files[0]));
+$("#paste").addEventListener("input", () => { if ($("#paste").value.trim()) { chosen = null; $("#fname").textContent = "pasted text"; } });
+$("#go").addEventListener("click", () => {
+  const p = $("#paste").value.trim();
+  if (p) analyse(p, "pasted conversation"); else if (chosen) analyse(chosen.raw, chosen.name); else fail("Choose a file, drop one on the box, or paste a conversation first.");
+});
+$("#sample").addEventListener("click", async () => {
+  $("#budget").value = "500";
+  const raw = await (await fetch("sample-conversations.json")).text();
+  $("#fname").textContent = "fictional sample (3 conversations); budget set to 500 because they are short";
+  analyse(raw, "Fictional sample chats");
+});
+}
+</script>
+</body>
+</html>

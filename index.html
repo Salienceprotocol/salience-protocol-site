@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salience Protocol</title>
+<meta name="claude:search" content="Dark, animated landing page for Salience Protocol, an open protocol for AI memory that sends a model only the context that matters. It opens with an inference-versus-salience comparison over a particle field, then what Salience does, a scroll-driven 3D explainer of how Salience picks context, an animated pipeline, an interactive chamber comparing Salience with keyword search, benchmark tables and a savings calculator. Similar to a developer-tool product site.">
+<meta name="description" content="An open protocol for AI memory. Score every earlier message against the request, pin the latest exchange, and send only what fits the budget, with every keep and drop explained.">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/logo-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/protocol.css?v=18">
+</head>
+<body>
+
+<header class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="index.html"><img src="assets/logo-64.png" alt="" width="30" height="30">Salience<span class="lsub">Protocol</span></a>
+  <nav><a href="chat.html" class="navprod">Salience Chat</a><a href="#story">What is Salience</a><a href="#protocol">How it works</a><a href="#chamber">Chamber</a><a href="#proof">Proof</a><a href="docs.html">Docs</a><a href="get-started.html">Get started</a></nav>
+  <a class="btn sm primary" href="demo/index.html">Analyse my chats</a>
+</div></header>
+
+<!-- 00 HERO: inference vs salience -->
+<section class="hero hero2" id="top">
+  <div class="gridbg"></div>
+  <div class="wrap">
+    <a class="pill rv" style="--rd:40ms" href="chat.html"><b>NEW · SALIENCE CHAT v1.0</b><span class="beat"></span>Our first product · free Chrome extension →</a>
+    <h1 class="words" data-words style="--rd:120ms">Inference makes AI think efficiently. <span class="sal">Salience</span> decides <em class="s">what deserves its attention.</em></h1>
+    <div class="vs rv" style="--rd:420ms">
+      <div class="vcard">
+        <span class="k">Inference</span>
+        <b>Processes efficiently</b>
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="meter-row"><span class="mk">Processing</span><b data-inf-count>30</b><span>of 30 signals</span></div>
+        <p>How efficiently a model processes information, generates outputs and uses compute. Every signal gets the same treatment.</p>
+        <p class="who">Everyone is optimising this.</p>
+      </div>
+      <div class="vmid" aria-hidden="true">vs</div>
+      <div class="vcard on">
+        <span class="k"><span class="sal">Salience</span></span>
+        <b>Decides what deserves attention</b>
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i class="on" style="--d:0.0s"></i><i></i><i></i><i></i><i></i><i class="on" style="--d:0.5s"></i><i></i><i></i><i></i><i class="on" style="--d:1.0s"></i><i></i><i></i><i></i><i></i><i class="on" style="--d:1.5s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on" style="--d:2.0s"></i><i></i><i></i><i class="on" style="--d:2.5s"></i><i></i><i></i></div>
+        <div class="meter-row"><span class="mk">Keeping</span><b data-sal-count>6</b><span>of 30 signals</span></div>
+        <p>Identifies, prioritises and retains by</p>
+        <ul class="chips"><li>relevance</li><li>context</li><li>novelty</li><li>urgency</li><li>long-term utility</li></ul>
+        <p class="who">Almost nobody is.</p>
+      </div>
+    </div>
+    <p class="lede rv" style="--rd:560ms">As AI becomes long-running agents, deciding what deserves attention may matter as much as raw inference. <span class="sal">Salience</span> is an open protocol that identifies, prioritises and keeps only the context that matters.</p>
+    <div class="cta rv" style="--rd:660ms">
+      <a class="btn primary" href="demo/index.html">See <span class="sal ink">Salience</span> on your chats →</a>
+      <a class="btn" href="#story">How it works ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- 00a TWO KINDS OF INTELLIGENCE -->
+<section id="two" class="two">
+  <div class="wrap">
+    <div class="eyebrow rv" data-n="✦">Two different problems</div>
+    <h2 class="rv two-h"><span>AI Inference optimises <em class="s">token generation.</em></span><span>AI <span class="sal">Salience</span> optimises <em class="s">cognitive information selection.</em></span></h2>
+    <div class="defs">
+      <div class="def rv">
+        <span class="k">AI inference</span>
+        <p class="d">How efficiently a model processes information, generates outputs and consumes compute.</p>
+        <p class="q">It asks: <b>how fast and how cheaply can the model think?</b></p>
+      </div>
+      <div class="def on rv" style="--rd:100ms">
+        <span class="k">AI <span class="sal">Salience</span></span>
+        <p class="d">The intelligence to determine what actually deserves attention in the first place.</p>
+        <p class="x">The computational ability to identify, prioritise and retain information based on:</p>
+        <ul class="chips"><li>relevance</li><li>contextual significance</li><li>novelty</li><li>urgency</li><li>long-term utility</li></ul>
+        <p class="q">It asks: <b>what is worth thinking about?</b></p>
+      </div>
+    </div>
+    <p class="map rv">One determines how AI processes information. The other determines what information deserves to enter its context, influence its reasoning, and persist in its memory.</p>
+  </div>
+</section>
+
+<!-- 00a2 PRODUCT BAND -->
+<section id="product" class="prodband">
+  <div class="wrap">
+    <div class="pb rv">
+      <div class="pb-l">
+        <div class="eyebrow" data-n="✦">Our first product</div>
+        <h2><span class="sal">Salience</span> Chat <span class="pb-v">v1.0</span></h2>
+        <p class="pb-sub">One chat for Claude and ChatGPT that remembers what matters. A free Chrome extension that uses the plan you already have, keeps your memory on your PC, and shows exactly what it sent to the AI.</p>
+        <div class="cta"><a class="btn primary" href="chat.html">Meet Salience Chat →</a><a class="btn" href="get-started.html#chat">Install free</a></div>
+      </div>
+      <ul class="pb-r">
+        <li><b>Claude + ChatGPT</b><span>switch mid-chat, same memory</span></li>
+        <li><b>No API key</b><span>runs on your own plan</span></li>
+        <li><b>On your PC</b><span>chats and memories stay local</span></li>
+        <li><b>Shows its work</b><span>see what the AI was told, and why</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 00b WHAT SALIENCE DOES (the earlier hero) -->
+<section id="sends" class="sends">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="eyebrow rv" data-n="✦">What Salience does</div>
+    <h2 class="words" data-words>Your AI already decides what to remember. <span class="sal">Salience</span> shows you how, <em class="s">and lets you decide.</em></h2>
+    <p class="lede rv" style="--rd:520ms"><b class="sal">Salience</b> is an open protocol for AI memory. Before every model call, <span class="sal">Salience</span> scores each earlier message against the request in hand, always keeps your latest exchange, and sends only what fits your token budget. Every keep and every drop comes with a reason you can read.</p>
+    <div class="cta rv" style="--rd:660ms">
+      <a class="btn primary" href="demo/index.html">See <span class="sal ink">Salience</span> on your chats →</a>
+      <a class="btn" href="#story">What is Salience? ↓</a>
+    </div>
+    <div class="hero-foot rv" style="--rd:820ms">
+      <div><div class="k">Fewer context tokens (8/8 rebuild)</div><div class="v">55%</div></div>
+      <div><div class="k">Recall vs keyword search</div><div class="v">+3.5–4.4</div></div>
+      <div><div class="k">Pre-registered gate</div><div class="v">not met</div></div>
+      <div><div class="k">Dependencies</div><div class="v">0</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ✦ STORY: what salience is, in 3D (scroll-driven) -->
+<section id="story" class="story" aria-label="What Salience is, step by step">
+  <div class="story-track" id="storyTrack">
+    <div class="story-stage">
+      <canvas id="s3d" aria-hidden="true"></canvas>
+      <div class="story-ui wrap">
+        <div class="story-copy">
+          <div class="eyebrow" data-n="✦">What is <span class="sal">Salience</span>?</div>
+          <div class="story-steps">
+            <article class="st on" data-i="0"><span class="k">01 · Memory piles up</span><h3>Every message becomes context.</h3><p>A long chat or coding session piles up hundreds of messages: questions, plans, tool output, dead ends. Each dot is one of them.</p></article>
+            <article class="st" data-i="1"><span class="k">02 · One window</span><h3>The model reads one window at a time.</h3><p>It knows a lot from training, but about <em>your</em> conversation it only sees what is sent in this request: the <b>context window</b>. That window is its whole working memory for the answer.</p></article>
+            <article class="st" data-i="2"><span class="k">03 · Send it all?</span><h3>Send everything, and it overflows.</h3><p>Re-sending the whole history costs more on every call and gets slower. The lines that matter get buried, and models are known to miss facts in the middle of very long inputs.</p></article>
+            <article class="st" data-i="3"><span class="k">04 · Score</span><h3><span class="sal">Salience</span> scores every message.</h3><p>A new question arrives. Each earlier message gets a score from six signals: <b>R</b>elevance, <b>T</b>ime, <b>I</b>mportance, <b>N</b>ovelty, <b>U</b>rgency, <b>C</b>onfidence. Hot dots matter for <em>this</em> question; grey ones don't.</p></article>
+            <article class="st" data-i="4"><span class="k">05 · Pin</span><h3>The latest exchange is always kept.</h3><p>Your last question and the AI's last reply go in first, whatever their score, so a short follow-up like "ok, do 3–6" keeps its meaning.</p></article>
+            <article class="st" data-i="5"><span class="k">06 · Select</span><h3>Only what matters goes in.</h3><p>The highest-scoring messages fill the budget. Everything else stays out, each with a reason you can read. The model gets less to read, and the right things to read.</p></article>
+          </div>
+          <div class="story-dots" role="tablist" aria-label="Steps">
+            <button class="on" data-go="0" aria-label="Step 1"></button><button data-go="1" aria-label="Step 2"></button><button data-go="2" aria-label="Step 3"></button><button data-go="3" aria-label="Step 4"></button><button data-go="4" aria-label="Step 5"></button><button data-go="5" aria-label="Step 6"></button>
+          </div>
+        </div>
+        <div class="story-hud" aria-live="off">
+          <div class="h"><span>In memory</span><b id="hMsgs">0</b><i>messages</i></div>
+          <div class="h"><span>Sent to the model</span><b id="hTok">0</b><i>tokens</i></div>
+          <div class="h budget"><span>Budget <em>4,000 tokens</em></span><div class="bar"><i id="hBar"></i></div><b id="hPct" class="pct">0%</b></div>
+        </div>
+        <div class="story-q" id="storyQ"><span>New question</span>“What time does our flight land?”</div>
+        <div class="story-a" id="storyA"><span>Answer, from 2 of 400 messages</span>“It lands at 14:35, Lisbon time.”</div>
+        <div class="story-note">Illustration with round numbers</div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="eyebrow rv" data-n="✦">Why it matters</div>
+    <h2 class="words" data-words>In AI, context <em class="s">is</em> the memory.</h2>
+    <div class="why4">
+      <div class="w4 rv"><span class="ico">◎</span><b>It's all the model can use</b><p>What isn't in the context can't inform the answer. What is in it is all the model has to go on about your work.</p></div>
+      <div class="w4 rv" style="--rd:80ms"><span class="ico">¤</span><b>Every token is paid, on every call</b><p>Long histories are re-read on every request. Cost and wait time grow with what you send, not with what you need.</p></div>
+      <div class="w4 rv" style="--rd:160ms"><span class="ico">≋</span><b>Too much context hurts answers</b><p>Unrelated text distracts the model, and key facts get missed in very long inputs. Less, but relevant, is often better.</p></div>
+      <div class="w4 rv" style="--rd:240ms"><span class="ico">⚠</span><b>The wrong context misleads</b><p>Stale plans, duplicates and injected instructions steer answers the wrong way. <span class="sal">Salience</span> leaves them out and says why.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="basics">
+  <div class="wrap">
+    <div class="eyebrow rv" data-n="✦">New to AI? Start here</div>
+    <h2 class="words" data-words><span class="sal">Salience</span> in 60 seconds, <em class="s">no jargon.</em></h2>
+    <p class="sub rv">If you have never built with an AI model, these three points are all you need to understand what <span class="sal">Salience</span> does.</p>
+    <div class="steps3">
+      <div class="s3 rv"><span class="n">1</span><b>AI answers from its context.</b><p>On top of what it learned in training, a model works from the text sent with each request: its <i>context</i>. That is where your chat, files and notes go.</p></div>
+      <div class="s3 rv" style="--rd:100ms"><span class="n">2</span><b>Long chats make that context huge.</b><p>To keep the thread, apps send more and more history and notes with every new message. Long chats mean long requests: you pay for all of it, every time, and the important parts get buried.</p></div>
+      <div class="s3 rv" style="--rd:200ms"><span class="n">3</span><b><span class="sal">Salience</span> sends only what matters.</b><p>Before each request, <span class="sal">Salience</span> picks the earlier messages that help answer it, plus your latest exchange, and leaves the rest out.</p></div>
+    </div>
+    <div class="analogy rv"><b>Think of a good assistant.</b> Before your meeting they don't hand you the whole filing cabinet. They hand you the five pages you need, with the last email on top. <span class="sal">Salience</span> does that for your AI, on every request.</div>
+
+    <div class="ba rv">
+      <div class="ba-h"><span>Example: a 40-message travel chat</span><span class="q">New question: “What time does our flight land?”</span></div>
+      <div class="ba-cols">
+        <div class="ba-c"><div class="ba-t">Without Salience</div><div class="msgs"><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m hit"></i><i class="m hit"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i></div><p><b>All 40 messages</b> sent · about 12,000 tokens · hotel tips, packing lists and restaurant ideas included.</p></div>
+        <div class="ba-c"><div class="ba-t">With <span class="sal">Salience</span></div><div class="msgs"><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m hit"></i><i class="m hit"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m off"></i><i class="m pin"></i><i class="m pin"></i></div><p><b>4 messages</b> sent · about 800 tokens · the two about the flight, plus the latest exchange.</p></div>
+      </div>
+      <p class="fine" style="margin:14px 0 0">An illustration with made-up round numbers. Measured results are in the Proof section below.</p>
+    </div>
+
+    <details class="gloss rv">
+      <summary>Glossary: every term used on this page</summary>
+      <dl>
+        <dt>Token</dt><dd>A small piece of text, roughly ¾ of a word. AI providers charge per token, for what you send and what the model writes back.</dd>
+        <dt>Context / context window</dt><dd>Everything sent to the model in one request: instructions, earlier messages, files. The window is the maximum the model can read at once.</dd>
+        <dt>Token budget</dt><dd>How many tokens of history you allow per request, for example 16,000. <span class="sal">Salience</span> fills it with the most useful messages.</dd>
+        <dt>Coding agent</dt><dd>An AI tool, such as Claude Code, that writes and runs code for you over many steps. Every step is a new request carrying the history.</dd>
+        <dt>Prompt caching</dt><dd>A provider discount: text sent again unchanged costs about a tenth of the normal price. Writing new text into the cache costs a bit more (1.25×).</dd>
+        <dt>Keyword search</dt><dd>Picking earlier messages that share words with the new question (the standard method is called BM25). The simple rival we test <span class="sal">Salience</span> against.</dd>
+        <dt>Pinning</dt><dd>Always keeping your latest question and the AI's last reply, whatever their score, so short replies like “ok, do that” still make sense.</dd>
+        <dt>Recall</dt><dd>Of the earlier messages that were really needed to answer, the share that was kept. Higher is better.</dd>
+        <dt>Held-out data</dt><dd>Test questions kept aside and never used while tuning. Results on them show how a method does on data it has not seen.</dd>
+        <dt>Handoff</dt><dd>A short memory file that <span class="sal">Salience</span> Agent writes so a fresh AI session can continue the work of a long one.</dd>
+      </dl>
+    </details>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track"><span>Salience</span><i>score</i><span>Salience</span><i>pin</i><span>Salience</span><i>select</i><span>Salience</span><i>explain</i><span>Salience</span><i>score</i><span>Salience</span><i>pin</i><span>Salience</span><i>select</i><span>Salience</span><i>explain</i><span>Salience</span><i>score</i><span>Salience</span><i>pin</i><span>Salience</span><i>select</i><span>Salience</span><i>explain</i><span>Salience</span><i>score</i><span>Salience</span><i>pin</i><span>Salience</span><i>select</i><span>Salience</span><i>explain</i></div></div>
+
+<section id="define">
+  <div class="wrap">
+    <div class="define rv">
+      <div class="word"><span class="sal big">sa·li·ence</span><span class="ipa">/ˈseɪ.li.əns/ · noun</span></div>
+      <p class="meaning">The quality of being the most noticeable or important part of something.</p>
+      <p class="apply">The <b class="sal">Salience</b> Protocol applies that idea to AI context. Out of everything said earlier, it decides which parts matter for <em>this</em> request, and sends only those.</p>
+    </div>
+    <div class="eyebrow rv" data-n="✦" style="margin-top:90px">Why Salience</div>
+    <h2 class="words" data-words>Why use <span class="sal">Salience</span>?</h2>
+    <div class="pillars">
+      <div class="pl rv"><b>Fewer tokens</b><p>In a real rebuild that finished all 8 steps correctly, <span class="sal">Salience</span> sent 55% fewer context tokens. Cost was the same (+0.4%), because of prompt caching.</p></div>
+      <div class="pl rv" style="--rd:80ms"><b>Follow-ups that work</b><p><span class="sal">Salience</span> always pins your latest exchange, so "ok, go ahead with 3–6" keeps its meaning.</p></div>
+      <div class="pl rv" style="--rd:160ms"><b>Every choice explained</b><p>Each keep and drop has a readable reason: its score, the signals behind it, and the budget.</p></div>
+      <div class="pl rv"><b>Safer context</b><p><span class="sal">Salience</span> leaves out near-duplicates and flags text that looks like prompt injection, blocking it from tool, web and retrieved sources. The filter is a heuristic, not a security boundary.</p></div>
+      <div class="pl rv" style="--rd:80ms"><b>Private</b><p>The analyser runs in your browser and the agent runs on your machine. Your history is never uploaded.</p></div>
+      <div class="pl rv" style="--rd:160ms"><b>Any model, no dependencies</b><p><span class="sal">Salience</span> is a selection layer, not a model. Pure Python, and it works in front of any LLM.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 PROBLEM -->
+<section id="problem">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow rv" data-n="01">The problem</div>
+      <h2 class="words" data-words>Context grows. Every call pays to <em class="s">read it again.</em></h2>
+      <p class="sub rv">To keep an AI on track, your app or coding agent sends conversation history with every request. After a few hours one call carries 150k+ tokens, and most of them are unrelated to what you just asked. <span class="sal">Salience</span> sends the part that matters.</p>
+      <ul class="facts">
+        <li class="rv"><span class="n grad">200k</span><p>tokens can ride along on a single agent call late in a session: old tool output, abandoned plans, files read once.</p></li>
+        <li class="rv" style="--rd:100ms"><span class="n">0.1×</span><p>is what cached history costs to re-read. Caching makes it cheaper, not free, and every restart or cache miss writes it again at 1.25×.</p></li>
+        <li class="rv" style="--rd:200ms"><span class="n">1</span><p>bad selection can break a session: "go ahead with 3–6" means nothing if the reply listing 1–6 was dropped.</p></li>
+      </ul>
+    </div>
+    <div class="panel rv">
+      <div class="hd"><span class="dots"><i></i><i></i><i></i></span><span>context per call · one long session</span></div>
+      <canvas id="growth"></canvas>
+      <div class="meter"><div>Re-read, as usual<b class="hot" id="gA">0</b></div><div>With Salience<b id="gB">0</b></div><div>Fewer tokens<b class="grad" id="gS">0%</b></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- 02 PROTOCOL -->
+<section id="protocol">
+  <div class="wrap">
+    <div class="eyebrow rv" data-n="02">The Salience Protocol</div>
+    <h2 class="words" data-words>How <span class="sal">Salience</span> works, in four steps.</h2>
+    <p class="sub rv">Pieces of history flow in from the left. <span class="sal">Salience</span> scores each one against the current request. The latest exchange bypasses scoring and is always kept. The best of the rest fill the window, until the budget is full.</p>
+    <div class="panel rv"><canvas id="pipe"></canvas></div>
+    <div class="stages" id="stages">
+      <div class="stage"><div class="no">01 / SPLIT</div><h3>Split</h3><p>Prompts, replies and tool output are cut into ~350-token pieces, so the useful part of a long log can be kept without the rest.</p></div>
+      <div class="stage"><div class="no">02 / SCORE</div><h3>Score</h3><p>Relevance to the request (keyword scoring plus names, numbers and identifiers), weighted with five more factors. Answers stay with their questions.</p></div>
+      <div class="stage"><div class="no">03 / PIN</div><h3>Pin</h3><p>Your latest prompts and the model's replies to them are always kept, word for word, so short follow-ups keep their meaning.</p></div>
+      <div class="stage"><div class="no">04 / SELECT</div><h3>Select</h3><p>Fill the budget by value per token. Skip near-duplicates and prompt-injection text. Explain every keep and drop.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 FACTORS -->
+<section id="factors" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow rv" data-n="03">The Salience score</div>
+    <h2 class="words" data-words>Six signals. <em class="s">One</em> <span class="sal">Salience</span> score.</h2>
+    <p class="sub rv">Every piece of history gets a single <span class="sal">Salience</span> score from six signals. Weights are tuned on development data only and published with a hash, so every result names the exact formula that produced it (current: 0.2.1 · <span class="mono">eae99eb0e6a6</span>; 0.2.1 adds safety fixes and gives the same scores as the benchmarked 0.2.0 for ordinary text).</p>
+    <div class="factors">
+      <div class="factor rv" style="--w:100%"><div class="top"><span>F1</span><span class="wt">0.75</span></div><h3>Relevance</h3><p>How well the piece matches the request: keyword scoring, shared names, numbers and identifiers, and its neighbours' relevance.</p><div class="bar"><i></i></div></div>
+      <div class="factor rv" style="--w:10.3%;--rd:80ms"><div class="top"><span>F2</span><span class="wt">0.0769</span></div><h3>Importance</h3><p>Decisions, errors, requirements and constraints weigh more than chatter.</p><div class="bar"><i></i></div></div>
+      <div class="factor rv" style="--w:7.7%;--rd:160ms"><div class="top"><span>F3</span><span class="wt">0.0577</span></div><h3>Actionability</h3><p>Pieces that say what to do next: commands, file paths, open tasks.</p><div class="bar"><i></i></div></div>
+      <div class="factor rv" style="--w:5.1%"><div class="top"><span>F4</span><span class="wt">0.0385</span></div><h3>Novelty</h3><p>The first time something is said counts. Repeats and near-duplicates do not.</p><div class="bar"><i></i></div></div>
+      <div class="factor rv" style="--w:5.1%;--rd:80ms"><div class="top"><span>F5</span><span class="wt">0.0385</span></div><h3>Persistence</h3><p>Facts and preferences last. Status updates fade with age.</p><div class="bar"><i></i></div></div>
+      <div class="factor rv" style="--w:5.1%;--rd:160ms"><div class="top"><span>F6</span><span class="wt">0.0385</span></div><h3>Affinity</h3><p>What you (or your team) marked useful before, learned from feedback.</p><div class="bar"><i></i></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- 04 CHAMBER -->
+<section id="chamber">
+  <div class="wrap">
+    <div class="eyebrow rv" data-n="04">Salience chamber</div>
+    <h2 class="words" data-words>Ask something. Watch what <span class="sal">Salience</span> <em class="s">keeps.</em></h2>
+    <p class="sub rv">A made-up coding session with 32 pieces of history. Pick the next request and a budget, then compare <span class="sal">Salience</span> with keyword search and "most recent". This is a simplified in-browser version of the scoring, built to show how each strategy fails, not to measure them. On real sessions the gap with keyword search is much smaller: see the proof below.</p>
+    <div class="chamber rv">
+      <div class="ctrl">
+        <div><label>Next request</label><div class="qs" id="qs"></div></div>
+        <div><label>Strategy</label><div class="seg" id="mode"><button data-m="sal" class="on">Salience</button><button data-m="kw">Keyword</button><button data-m="rec">Recent</button></div></div>
+        <div><label>Budget · <span id="budV" class="mono" style="color:var(--text)"></span></label><input type="range" id="bud" min="400" max="2400" step="100" value="1100"></div>
+        <div class="readout"><div><b id="rTok">0</b><span>tokens sent</span></div><div><b id="rPct">0%</b><span>of history</span></div><div><b id="rPrev" style="font-size:16px">–</b><span>previous reply</span></div><div><b id="rHit" style="font-size:16px">–</b><span>needed facts kept</span></div></div>
+        <div class="why" id="why">Click any piece to see why it was kept or dropped.</div>
+      </div>
+      <div class="bwrap">
+        <div class="bbar"><span class="mono" id="bcount"></span><div class="seg sm" id="bview"><button data-v="all" class="on">All</button><button data-v="sent">Sent</button><button data-v="drop">Dropped</button></div></div>
+        <div class="board" id="board"></div>
+        <div class="legend" style="padding:0 22px 20px;margin-top:0"><span><i style="background:var(--amber)"></i>kept by score</span><span><i style="background:var(--kept)"></i>pinned latest exchange</span><span><i style="background:var(--line-3)"></i>dropped</span><span><i style="border:1px dashed var(--glow)"></i>needed to answer</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 PROOF -->
+<section id="proof">
+  <div class="wrap">
+    <div class="eyebrow rv" data-n="05">Proof, not promises</div>
+    <h2 class="words" data-words><span class="sal">Salience</span> vs. the strongest <em class="s">simple</em> rival.</h2>
+    <p class="sub rv">We don't test <span class="sal">Salience</span> against "send nothing". We test it against keyword search at the same token budget. Tuned on development data, measured once on held-out data, failures published. <b>Our pre-registered bar is higher:</b> beat the best vector-search (RAG) baseline by at least 5 points at the same budget. That bar is <b>not met yet</b>: the gains below are 3.5–4.4 points over keyword search, and the vector-search comparison has not been run.</p>
+    <div class="stats">
+      <div class="stat rv"><div class="big"><span>−</span><span class="odo" data-odo="55"></span><span>%</span></div><div class="lbl">Fewer context tokens</div><p>Real 8-prompt coding session rebuilt from scratch: normal agent session vs. fresh starts with <span class="sal">Salience</span> memory. The run that got all 8 steps right used 55% fewer context tokens. Cost stayed the same (+0.4%), because prompt caching already made old context cheap. One run per arm.</p></div>
+      <div class="stat rv" style="--rd:100ms"><div class="big"><span class="odo" data-odo="8"></span><span style="color:var(--text-3)">/8</span></div><div class="lbl">Steps rebuilt</div><p>Same contracts, all tests passing, after the latest exchange was pinned. Without pinning, one short follow-up failed.</p></div>
+      <div class="stat rv" style="--rd:200ms"><div class="big"><span>+</span><span class="odo" data-odo="4.4"></span></div><div class="lbl">More needed messages kept (same budget)</div><p>Out of every 100 needed messages, Salience kept about 4 more than keyword search, at the same 4k budget, on a public memory test (LongMemEval) with unseen questions.</p></div>
+      <div class="stat rv" style="--rd:300ms"><div class="big"><span>+</span><span class="odo" data-odo="7.8"></span></div><div class="lbl">Better on short replies</div><p>When you answer with something short like "ok" or "do 3–6", the AI needs its own last reply. With pinning on both sides, <span class="sal">Salience</span> kept it 7.8 points more often than keyword search (98 real cases). Simply sending the most recent messages still did better (79% vs 46%).</p></div>
+    </div>
+
+    <div class="cards2">
+      <div class="panel rv" style="padding:6px 8px 8px">
+        <div class="hd" style="border:0"><span>Memory test: share of needed messages kept (higher is better)</span><span>91 unseen questions</span></div>
+        <table class="ledger"><tr><th>Budget</th><th>Keyword</th><th class="hs">Salience</th><th>Gain [likely range]</th></tr>
+          <tr><td>2k</td><td class="num">86.5%</td><td class="num">89.9%</td><td class="num">+3.5 <span class="d" style="color:var(--text-3)">[−0.9, +8.1]</span></td></tr>
+          <tr class="us"><td>4k</td><td class="num">90.1%</td><td class="num">94.5%</td><td class="num up">+4.4 [+1.1, +8.4]</td></tr>
+          <tr class="us"><td>8k</td><td class="num">93.1%</td><td class="num">96.7%</td><td class="num up">+3.6 [+0.7, +7.6]</td></tr></table>
+      </div>
+      <div class="panel rv" style="padding:6px 8px 8px;--rd:120ms">
+        <div class="hd" style="border:0"><span>Short replies like "ok": was the AI's last reply kept?</span><span>98 real cases</span></div>
+        <table class="ledger"><tr><th>Strategy</th><th>Last reply kept</th><th>Lost it</th><th>Facts kept</th></tr>
+          <tr><td>Keyword search</td><td class="num">26%</td><td class="num dn">55</td><td class="num">59%</td></tr>
+          <tr><td>Salience (no pin)</td><td class="num">38%</td><td class="num">44</td><td class="num">65%</td></tr>
+          <tr class="us"><td>Salience + pin</td><td class="num">46%</td><td class="num">37</td><td class="num">67%</td></tr>
+          <tr><td>Most recent</td><td class="num">79%</td><td class="num">20</td><td class="num">69%</td></tr></table>
+      </div>
+    </div>
+    <p class="fine rv" style="margin-top:14px">Follow-ups: the library's position-based pinning still loses the previous reply when tool output follows it. Salience Agent pins by role (your prompt + the reply), which fixes that case by construction; its held-out re-test is next. <a href="benchmarks.html" style="color:var(--amber)">Every number, including what didn't work →</a></p>
+
+    <div class="nots">
+      <div class="rv"><b>Not "far better than search".</b>On a long real coding session, Salience and keyword search tied (+0.7 points, not significant). The gain is reliability and fewer tokens, not magic.</div>
+      <div class="rv" style="--rd:100ms"><b>Not big dollar savings, by default.</b>Prompt caching already makes old context cheap. Measured cost change: +0.4% in the run that got every step right, −16% in a run that got the last step wrong. Token savings are much larger.</div>
+      <div class="rv" style="--rd:200ms"><b>Not proven everywhere.</b>One rebuild, one benchmark, a dozen sessions. We publish the method so you can check it on your own logs.</div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- 06 SAVINGS -->
+<section id="savings">
+  <div class="wrap">
+    <div class="eyebrow rv" data-n="06">Savings</div>
+    <h2 class="words" data-words>What would <span class="sal">Salience</span> save <em class="s">you?</em></h2>
+    <p class="sub rv">Set your own usage. Unlike most estimates, this one includes prompt caching, so the dollar figure stays honest.</p>
+    <div class="calc rv">
+      <form id="calc" onsubmit="return false">
+        <div class="row"><div class="t">Old history sent per call today <output id="ctxV"></output></div><input type="range" id="ctx" min="5000" max="400000" step="5000" value="120000"><small>how much earlier conversation each request carries</small></div>
+        <div class="row"><div class="t">Fixed part of every call <output id="ovV"></output></div><input type="range" id="ov" min="2000" max="80000" step="1000" value="30000"><small>system prompt, tools, the current task's own work</small></div>
+        <div class="row"><div class="t">Model calls per day <output id="callsV"></output></div><input type="range" id="calls" min="10" max="3000" step="10" value="300"><small>a coding agent makes several per message you type</small></div>
+        <div class="row"><div class="t">Salience budget <output id="budgetV"></output></div><input type="range" id="budget" min="2000" max="64000" step="1000" value="16000"><small>the most history Salience may send per call</small></div>
+        <div class="row"><div class="t">Cache hit rate today <output id="hitAV"></output></div><input type="range" id="hitA" min="0" max="100" value="98"><small>share of history billed at the cheap cached price; measured in a real agent session: 98%</small></div>
+        <div class="row"><div class="t">Cache hit rate with Salience <output id="hitBV"></output></div><input type="range" id="hitB" min="0" max="100" value="90"><small>measured: 91% (fresh starts write the cache again)</small></div>
+        <div class="row"><div class="t">Input price, $ per million tokens <input type="number" id="price" value="5" min="0" step="0.5"></div></div>
+      </form>
+      <div class="out">
+        <div class="headline"><div><b class="grad" id="tokSave">0%</b><span>fewer tokens</span></div><div><b id="usdSave">0%</b><span>lower input cost · <span id="usdMonth"></span>/month</span></div></div>
+        <div class="bars">
+          <div class="b"><div class="t"><span>Tokens / month today</span><span id="tAv"></span></div><div class="track"><div class="fill a" id="tA"></div></div></div>
+          <div class="b"><div class="t"><span>With Salience</span><span id="tBv"></span></div><div class="track"><div class="fill b" id="tB"></div></div></div>
+          <div class="b"><div class="t"><span>Input cost / month today</span><span id="uAv"></span></div><div class="track"><div class="fill a" id="uA"></div></div></div>
+          <div class="b"><div class="t"><span>With Salience</span><span id="uBv"></span></div><div class="track"><div class="fill b" id="uB"></div></div></div>
+        </div>
+        <div class="warnbox" id="warn" hidden>At these settings caching already does most of the work, so Salience saves little money. It still helps on a subscription plan: fewer tokens per call means reaching your usage limit later.</div>
+        <p class="fine">Cache reads bill at 0.1× the input price and writes at 1.25×. Output is not included. In the rebuild run that got every step right the cost was the same as the normal session (+0.4%), output included. Assumes answer quality holds at your budget: <a href="demo/index.html" style="color:var(--amber)">check that on your own history</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 AGENT MVP -->
+<section id="agent">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <div class="eyebrow rv" data-n="07">MVP · Salience Agent 0.1</div>
+      <h2 class="words" data-words>Fresh start, with <span class="sal">Salience</span> <em class="s">memory.</em></h2>
+      <p class="sub rv" style="margin-bottom:28px">When a Claude Code session grows past a threshold, Salience Agent starts a new one with a handoff: the files you touched, the history that matters for your next task, and your latest exchanges word for word. Runs locally. Nothing leaves your machine.</p>
+      <ol class="steps">
+        <li class="rv"><div><b>Install</b><p>From source for now (PyPI comes with the beta): <code>pip install -e salience-management -e salience-agent</code>, then <code>salience-agent install --hook</code> in your project. It adds a <code>/fresh</code> command and a size warning.</p></div></li>
+        <li class="rv" style="--rd:80ms"><div><b>Work as usual</b><p>When the context passes 120k tokens, the hook tells you. <code>salience-agent status</code> shows the size any time.</p></div></li>
+        <li class="rv" style="--rd:160ms"><div><b>Fresh start</b><p><code>/fresh add retries to the webhook</code> writes <code>.salience/handoff.md</code>. Run <code>/clear</code>, send the line it gives you, and keep going.</p></div></li>
+        <li class="rv" style="--rd:240ms"><div><b>See what you saved</b><p><code>salience-agent savings</code> replays your session's real token usage with and without fresh starts, caching included.</p></div></li>
+      </ol>
+      <div class="cta rv" style="margin-top:28px"><a class="btn primary" href="agent.html">Agent quickstart →</a><a class="btn" href="benchmarks.html#rebuild">The rebuild test</a></div>
+    </div>
+    <div class="term rv" style="--rd:200ms">
+      <div class="hd"><i></i><i></i><i></i><span>~/my-app · zsh</span></div>
+      <pre id="term"></pre>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- 08 PRODUCTS -->
+<section id="products">
+  <div class="wrap">
+    <div class="eyebrow rv" data-n="08">Use it</div>
+    <h2 class="words" data-words>Three ways to use <span class="sal">Salience</span>. <em class="s">Start free.</em></h2>
+    <p class="sub rv">Start with the free analyser. If it doesn't help your chats, you'll see that too.</p>
+    <div class="prods">
+      <div class="prod lead rv"><span class="card tag ok" style="padding:4px 10px;border-radius:999px;align-self:flex-start;background:none">available · free</span><h3 style="font-size:28px">Salience History Analyser</h3><p>Drop in a ChatGPT or Claude export, or a Claude Code session. See what each request really needed, what Salience would have sent, and what it would have saved. It runs in your browser, and nothing is uploaded.</p><a class="btn primary" href="demo/index.html">Open the analyser →</a></div>
+      <div class="prod rv" style="--rd:100ms"><span class="card tag warn" style="padding:4px 10px;border-radius:999px;align-self:flex-start;background:none">beta · MVP</span><h3>Salience Agent</h3><p>Coding-agent memory for Claude Code: fresh starts with memory, size warnings, and a savings replay of your real sessions.</p><a class="btn" href="agent.html">Quickstart</a></div>
+      <div class="prod rv" style="--rd:200ms"><span class="card tag" style="padding:4px 10px;border-radius:999px;align-self:flex-start;background:none">developer preview</span><h3>Salience SDK</h3><p>The Python library. Five calls: write, select, explain, feedback, report. Budgeted, explainable memory in front of any model. No dependencies.</p><a class="btn" href="docs.html">Docs</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 ROAD -->
+<section id="road" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow rv" data-n="09">The Salience road</div>
+    <h2 class="words" data-words>Each phase opens only when the last one <em class="s">holds.</em></h2>
+    <p class="sub rv">Every gate is a measured result, not a date.</p>
+    <div class="road" id="roadline"><div class="prog"></div>
+      <div class="phase now rv"><span class="dot"></span><div class="when">Phase 1 · now</div><h3>Prove</h3><p>Run the pre-registered comparison against vector search, repeat the rebuild test on more real projects, and re-test pinning on held-out follow-ups.</p><div class="gate">Gate: +5 points over the best RAG baseline at equal budget (not met yet)</div></div>
+      <div class="phase rv" style="--rd:120ms"><span class="dot"></span><div class="when">Phase 2</div><h3>Beta</h3><p>Salience Agent for 20 developers. Collect their before/after token logs, with permission.</p><div class="gate">Gate: savings confirmed on beta users' own logs</div></div>
+      <div class="phase rv" style="--rd:240ms"><span class="dot"></span><div class="when">Phase 3</div><h3>Launch</h3><p>Public launch led by the free analyser and the published benchmarks, failures included.</p><div class="gate">Gate: analyser runs and sign-ups</div></div>
+      <div class="phase rv" style="--rd:360ms"><span class="dot"></span><div class="when">Phase 4</div><h3>Teams &amp; SDK</h3><p>Hosted API, team memory and dashboards. Design partners prove savings with a replay of their own logs.</p><div class="gate">Gate: replays showing &gt;20% savings</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 CLOSING -->
+<section class="closing" id="start">
+  <svg id="ring" viewBox="0 0 900 900" aria-hidden="true"><g fill="none" stroke-linecap="round">
+    <circle cx="450" cy="450" r="430" stroke="#ffffff0f"/><circle class="spin" cx="450" cy="450" r="380" stroke="#ffb34733" stroke-dasharray="2 14"/>
+    <circle class="spin2" cx="450" cy="450" r="320" stroke="#ff7a3d40" stroke-dasharray="120 40 6 40"/><circle cx="450" cy="450" r="250" stroke="#ffffff12"/>
+    <circle class="spin" cx="450" cy="450" r="190" stroke="#5ef0cf30" stroke-dasharray="1 9"/></g></svg>
+  <div class="wrap" style="position:relative">
+    <div class="eyebrow rv" data-n="10" style="justify-content:center">Start</div>
+    <h2 class="words" data-words>Send less. <em class="s grad">Keep what matters.</em></h2>
+    <p class="sub rv"><b class="sal">Salience</b>: the right context, not the whole context. See it on your own history first. Nothing is uploaded.</p>
+    <div class="cta rv"><a class="btn primary" href="demo/index.html">Analyse my chats →</a><a class="btn" href="agent.html">Salience Agent (preview)</a><a class="btn" href="docs.html">Developer docs</a></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span><span class="sal">Salience</span> Protocol · the right context, not the whole context · research preview, not yet released · Apache-2.0 · not affiliated with Anthropic or OpenAI</span><span><a href="chat.html">Salience Chat</a> · <a href="docs.html">Docs</a> · <a href="benchmarks.html">Benchmarks</a> · <a href="agent.html">Agent CLI</a> · <a href="demo/index.html">Analyser</a> · <a href="get-started.html">Get started</a> · <a href="privacy.html">Privacy</a></span></div></footer>
+
+<script src="assets/protocol.js?v=6"></script>
+<script src="assets/hero.js?v=1"></script>
+<script src="assets/story3d.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Docs · Salience Protocol</title>
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/logo-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/protocol.css?v=18">
+</head>
+<body>
+<header class="nav solid" id="nav"><div class="wrap"><a class="logo" href="index.html"><img src="assets/logo-64.png" alt="" width="30" height="30">Salience</a><nav><a href="chat.html" class="navprod">Salience Chat</a><a href="index.html#protocol">Protocol</a><a href="index.html#chamber">Live chamber</a><a href="index.html#proof">Proof</a><a href="agent.html">Agent CLI</a><a href="docs.html" class="on">Docs</a><a href="benchmarks.html">Benchmarks</a><a href="get-started.html">Get started</a></nav><a class="btn sm primary" href="demo/index.html">Analyse my chats</a></div></header>
+<main class="page"><div class="wrap"><aside class="toc"><a href="#overview">Overview</a><a href="#install">Install the SDK</a><a href="#quickstart">Quickstart</a><a href="#salience">The Salience class</a><a href="#lowlevel">Lower level: score_items and select</a><a href="#explain">Explanations</a><a href="#params">Parameters (formula 0.2.1)</a><a href="#analyser">Chat history analyser</a><a href="#replay">Replay your API logs</a><a href="#bench">Benchmark harness</a><a href="#scoring">How scoring works</a><a href="#formats">Input formats</a><a href="#limits">Limits</a><a href="#faq">FAQ</a></aside><article class="prose">
+<div class="eyebrow">Developer docs · formula 0.2.1</div>
+<h1>The library.</h1>
+
+
+<h2 id="overview">Overview</h2>
+<p class="audience"><b>This page is for developers</b> who want to use Salience in their own app or agent. Looking for the chat app? <a href="get-started.html#chat">Install Salience Chat →</a></p>
+<p>Salience decides which earlier messages go into the next model call. You give it the history and the current
+request; it returns the subset that fits your token budget, ranked by how useful each item is for that request,
+with a reason for every keep and drop.</p>
+<p>It is a selection layer, not a model and not a vector database. It works with any LLM: you build the prompt from the
+items it returns.</p>
+<p class="honest"><b>Status: research preview (formula 0.2.1, params hash <code>eae99eb0e6a6</code>), not yet published on PyPI.</b> The Python core is stable enough to evaluate. The
+API may change before 1.0. Measured results are on the <a href="benchmarks.html">benchmarks page</a>.</p>
+
+<h2 id="install">Install the SDK</h2>
+<p>Python 3.9+. The core has no dependencies.</p>
+<pre><code>git clone &lt;repository&gt; salience-management
+cd salience-management
+python -m unittest discover -s tests -v</code></pre>
+<p>Optional extras: <code>anthropic</code> for the answer-quality check; a local Ollama server for embedding-based
+relevance and the benchmark's local judge.</p>
+
+<h2 id="quickstart">Quickstart</h2>
+<pre><code>from salience import Salience
+
+mem = Salience(budget_tokens=2000)           # history budget per request
+mem.write("We migrated to Postgres 16 last week.", role="user")
+mem.write("Noted. I'll use PG16 syntax from now on.", role="assistant")
+# ... hundreds more messages ...
+
+ctx = mem.select("Which Postgres version are we on?")
+history = "\n".join(f"{s.item.role}: {s.item.text}" for s in ctx.kept)
+print(ctx.tokens, "tokens of history instead of", sum(-(-len(i.text) // 4) for i in mem.items))</code></pre>
+<p>Put <code>history</code> in front of the request when you call your model. <code>ctx.kept</code> is in conversation order.</p>
+
+<h2 id="salience">The <code>Salience</code> class</h2>
+<table>
+<tr><th>Call</th><th>What it does</th></tr>
+<tr><td><code>Salience(budget_tokens=2000, pin_last=4, weights=None, embedder=None)</code></td><td>A memory for one user or conversation. <code>pin_last</code>: the newest N items are always kept (4 = the last two question/answer exchanges), using at most 25% of the budget.</td></tr>
+<tr><td><code>write(text, role="user", id=None, **meta)</code></td><td>Store an item. Roles: <code>system</code>, <code>user</code>, <code>assistant</code>, <code>tool</code>, <code>retrieved</code>, <code>web</code>. Scoring happens at select time.</td></tr>
+<tr><td><code>select(task) → Selection</code></td><td>Score every item against <code>task</code> and fill the budget.</td></tr>
+<tr><td><code>explain(item_id) → dict</code></td><td>Salience, confidence, risk and the per-factor notes for one item from the last select.</td></tr>
+<tr><td><code>feedback(item_id, used)</code></td><td>Tell it whether the model actually used an item. Used items gain a little affinity; unused ones lose a little.</td></tr>
+<tr><td><code>report() → dict</code></td><td>Totals: selects, tokens available vs. sent, token reduction, formula version and parameter hash.</td></tr>
+</table>
+
+<h2 id="lowlevel">Lower level: <code>score_items</code> and <code>select</code></h2>
+<pre><code>from salience import Item, score_items, select
+
+items = [Item(id=f"m{i}", text=t, role=r, turn=i) for i, (r, t) in enumerate(history)]
+scored = score_items(items, task="go ahead with 3-6", now_turn=len(items))
+sel = select(scored, budget_tokens=16000, pin_last=4)
+
+sel.kept        # list[Scored], conversation order
+sel.dropped     # list[(Scored, reason)]
+sel.tokens      # tokens used
+sel.meta["pinned"]</code></pre>
+<p><code>Item</code> fields: <code>id</code>, <code>text</code>, <code>role</code>, <code>kind</code> (classified when empty:
+instruction, preference, correction, fact, user, assistant, tool, chat), <code>turn</code>, <code>ts</code> (unix seconds), <code>meta</code>.
+Split long tool output into ~350-token pieces first (<code>salience.text.split_chunks</code>) so the useful part can be kept alone.</p>
+<p>Baselines for your own comparisons: <code>salience.recent(scored, budget)</code> and <code>salience.full(scored)</code>.</p>
+
+<h2 id="explain">Explanations</h2>
+<p>Every scored item reports three numbers separately:</p>
+<ul>
+<li><b>salience</b> — how much it is worth sending for this request;</li>
+<li><b>confidence</b> — how much to trust it (by source: system &gt; user &gt; tool &gt; assistant &gt; retrieved &gt; web);</li>
+<li><b>risk</b> — prompt-injection and manipulation patterns, weighted by source. Items at risk ≥ 0.8 are never selected; in practice that blocks flagged text from tool, web, retrieved and unknown sources, while flagged user text is kept with a warning. A heuristic filter, not a security boundary.</li>
+</ul>
+<p>Dropped items carry one of these reasons: <i>blocked: &lt;flag&gt;</i> (risk ≥ 0.8), <i>duplicate of &lt;id&gt;</i>, <i>below minimum salience (…)</i>, <i>over budget</i> or <i>redundant with selected items</i>.</p>
+
+<h2 id="params">Parameters (formula 0.2.1)</h2>
+<p>All in <code>salience/params.py</code>; <code>params_hash()</code> fingerprints them so results are reproducible.
+The weights were tuned for 0.2.0 on development data only and checked on held-out data. 0.2.1 keeps them and changes only the safety rules (prompt-injection filter, unknown sources, external text can no longer become an instruction) and Unicode word handling.</p>
+<table>
+<tr><th>Setting</th><th>Value</th><th>Meaning</th></tr>
+<tr><td>Relevance weight</td><td class="n">0.75</td><td>Share of value from relevance to the request. Importance, actionability, affinity, novelty and persistence share the rest.</td></tr>
+<tr><td><code>bm25_mix</code></td><td class="n">0.4</td><td>Relevance = 40% keyword-search score (BM25) + 60% match on names, numbers and identifiers.</td></tr>
+<tr><td><code>adjacency</code></td><td class="n">0.4</td><td>An answer keeps at least 40% of its question's relevance (and a tool result of its call's).</td></tr>
+<tr><td><code>redundancy_lambda</code></td><td class="n">0.3</td><td>Penalty for overlap with what is already selected.</td></tr>
+<tr><td><code>density_exponent</code></td><td class="n">0.5</td><td>Rank by salience ÷ tokens<sup>0.5</sup>: small, dense items are preferred, but not blindly.</td></tr>
+<tr><td><code>fill</code></td><td class="n">true</td><td>Spend the whole budget. Set false to stop early when items fall below <code>min_salience</code>.</td></tr>
+<tr><td><code>max_risk</code></td><td class="n">0.8</td><td>Risk at or above this is never sent.</td></tr>
+</table>
+
+<h2 id="analyser">Chat history analyser</h2>
+<p>See what each earlier request really needed, on your own history. <a href="demo/index.html">In the browser</a>
+(Python runs locally through Pyodide; nothing is uploaded) or on the command line:</p>
+<pre><code>python -m salience.chats conversations.json --budget 8000 --json report.json
+python -m salience.chats ~/.claude/projects/&lt;project&gt;/&lt;session&gt;.jsonl --budget 16000 --pick spread --slim</code></pre>
+<p>Each past question that has a reply is replayed four ways: full history, most recent, keyword search and salience, at the
+same budget. The score is <b>reply support</b>: the specific details (numbers, names, identifiers) the real reply reused
+from earlier in the chat, and whether each context still contained them. It is a proxy, not a grade of the answer.</p>
+
+<h2 id="replay">Replay your API logs</h2>
+<pre><code>python -m salience.replay run my_logs.jsonl --budget 2000 --open
+python -m salience.replay run my_logs.jsonl --budget 2000 --quality 50   # + blind answer-quality check</code></pre>
+<p>Shadow mode: your system is not touched. With <code>--quality N</code>, the model answers N sampled requests with full,
+recent and salience context; a judge from a different model family rates them blind.</p>
+
+<h2 id="bench">Benchmark harness</h2>
+<pre><code>python -m salience.bench layer1 --split test --strategies recent,bm25,salience_t1_fill,oracle --budgets 2000,4000,8000
+python -m salience.bench.tune --lme 150 --sessions dev-session.jsonl     # development split only</code></pre>
+<p>LongMemEval questions are hashed into a fixed dev/test split (1 in 5 held out). Tune on dev; report on test.</p>
+
+<h2 id="scoring">How scoring works</h2>
+<ol>
+<li><b>Relevance</b> to the request: BM25 blended with an entity and keyword match, with light stemming. Relevance does not decay with age.</li>
+<li><b>Adjacency:</b> a reply or tool result inherits part of the relevance of the turn next to it, so answers stay with their questions.</li>
+<li><b>Value</b> = weighted sum of relevance, importance, actionability, affinity, novelty and persistence.</li>
+<li><b>Decay</b> by kind: <code>0.15 + 0.85 × 0.5^(age / half-life)</code>. Instructions and preferences never decay; chit-chat decays in a few turns.</li>
+<li><b>Selection:</b> newest items pinned, then a greedy fill by value per √token with a redundancy penalty, skipping duplicates and risky text.</li>
+</ol>
+
+<h2 id="formats">Input formats</h2>
+<ul>
+<li>ChatGPT and Claude.ai exports (<code>conversations.json</code>)</li>
+<li>Claude Code session transcripts (<code>~/.claude/projects/*/*.jsonl</code>), including tool calls and results</li>
+<li>JSONL message logs (OpenAI- or Anthropic-style)</li>
+<li>Plain text: <code>User: …</code> / <code>Assistant: …</code></li>
+</ul>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li><b>Caching:</b> if your provider caches prompts, old context is already cheap. Salience changes the prompt every request, which can lower your cache hit rate. Measure dollars, not just tokens; the <a href="index.html#savings">calculator</a> models both.</li>
+<li><b>Gains over keyword search are modest</b> (about 4 points of recall on held-out data). The big gain is over "most recent messages", which is what most chat apps keep.</li>
+<li><b>Consumer chat apps</b> (ChatGPT, Claude.ai) build their context on the server. A browser extension cannot change what they send; it can only analyse.</li>
+<li>English-tuned keyword features.</li>
+</ul>
+
+<h2 id="faq">FAQ</h2>
+<h3>Does it need embeddings or a vector database?</h3>
+<p>No. Embeddings are optional (pass an <code>embedder</code>); the tuned defaults use keyword relevance only.</p>
+<h3>Does any data leave my machine?</h3>
+<p>No. The library and the browser analyser run locally. Only the optional quality check calls a model API.</p>
+<h3>How is this different from RAG?</h3>
+<p>RAG retrieves documents by similarity. Salience ranks your own conversation history for the request in hand, keeping
+instructions, corrections and the latest exchange, and explains each choice. Use both: retrieved documents can be items too (<code>role="retrieved"</code>).</p>
+
+
+</article></div></main>
+<footer><div class="wrap"><span>Salience Protocol · research preview · Apache-2.0</span><span><a href="index.html">Home</a> · <a href="chat.html">Salience Chat</a> · <a href="docs.html">Docs</a> · <a href="benchmarks.html">Benchmarks</a> · <a href="agent.html">Agent CLI</a> · <a href="demo/index.html">Analyser</a> · <a href="get-started.html">Get started</a> · <a href="privacy.html">Privacy</a></span></div></footer>
+</body>
+</html>

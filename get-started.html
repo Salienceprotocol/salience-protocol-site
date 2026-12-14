@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get started · Salience Protocol</title>
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/logo-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/protocol.css?v=18">
+</head>
+<body>
+<header class="nav solid" id="nav"><div class="wrap"><a class="logo" href="index.html"><img src="assets/logo-64.png" alt="" width="30" height="30">Salience</a><nav><a href="chat.html" class="navprod">Salience Chat</a><a href="index.html#protocol">Protocol</a><a href="index.html#chamber">Live chamber</a><a href="index.html#proof">Proof</a><a href="agent.html">Agent CLI</a><a href="docs.html">Docs</a><a href="benchmarks.html">Benchmarks</a><a href="get-started.html" class="on">Get started</a></nav><a class="btn sm primary" href="demo/index.html">Analyse my chats</a></div></header>
+<main class="page"><div class="wrap"><aside class="toc"><a href="#paths">Choose your path</a><a href="#chat">Install Salience Chat</a><a href="#need">What you need</a><a href="#step1">1 · Add the extension</a><a href="#step2">2 · Install the AI bridge</a><a href="#step3">3 · Install Claude or ChatGPT</a><a href="#step4">4 · Sign in</a><a href="#trouble">If something goes wrong</a><a href="#remove">Remove it</a></aside><article class="prose">
+<div class="eyebrow">Get started · two ways to use Salience</div>
+<h1>Get started.</h1>
+<p>Salience comes in two forms. Pick the one that fits you.</p>
+<div class="paths" id="paths">
+  <a class="path on" href="#chat"><span class="path-k">For everyone</span><b>Use Salience Chat</b><span class="path-d">Chat with Claude or ChatGPT in Chrome, with memory that stays on your PC. Free extension, no coding.</span><span class="path-go">Install steps below ↓</span></a>
+  <a class="path" href="docs.html#install"><span class="path-k">For developers</span><b>Build with Salience</b><span class="path-d">Add Salience context selection to your own AI app or agent with the Python SDK or the Agent CLI.</span><span class="path-go">Developer quickstart →</span></a>
+</div>
+
+<h2 id="chat">Install Salience Chat</h2>
+<div class="eyebrow" style="margin:0 0 12px">Chrome extension · version 1.0 · free</div>
+<p><a href="chat.html">Salience Chat</a> is a chat panel in Chrome that remembers what matters, scores every memory with the Salience formula, and shows you exactly what it sent to the AI. It uses <b>your own Claude or ChatGPT plan</b>: no API key, and no server of ours. Setup takes a few minutes, and the extension walks you through it.</p>
+
+<h3 id="need">What you need</h3>
+<ul>
+<li>Windows 10 (version 1803 or later) or Windows 11.</li>
+<li>Google Chrome or Microsoft Edge.</li>
+<li>A Claude plan (claude.ai) or a ChatGPT plan. You need only one.</li>
+</ul>
+
+<h3 id="step1">1 · Add the extension</h3>
+<p>Add <b>Salience Chat</b> from the Chrome Web Store, then click its icon in the toolbar to open the side panel. The panel shows a <b>Get started</b> guide with the next three steps and ticks each one off.</p>
+<p data-store-link=""><a class="btn primary" href="#step1" aria-disabled="true">Chrome Web Store link: coming with the first release</a></p>
+
+<h3 id="step2">2 · Install the AI bridge</h3>
+<p>Chrome extensions cannot start programs on your PC by themselves. The bridge is a small helper that passes your message to the official Claude or ChatGPT tool on your PC and brings the reply back. It installs for your Windows user only, without admin rights, and does not listen on the network.</p>
+<p><b>Quickest: one line, nothing to download.</b> Open <b>Windows PowerShell</b> (Start menu → type “PowerShell”), paste this line and press Enter:</p>
+<pre class="cmd" data-install-cmd=""><code>irm https://github.com/Salienceprotocol/salience-chat/releases/latest/download/install.ps1 | iex</code></pre>
+<p>It downloads the bridge from the project's GitHub release, checks it against the SHA-256 value built into the script, and runs the same setup as the download below. No security warning appears, because no program file is downloaded. Then go back to the panel: it checks every few seconds and moves on by itself. The panel shows the same line with a <b>Copy</b> button.</p>
+<p><b>Or download the setup:</b></p>
+<ol>
+<li>Download the setup zip and unpack it.</li>
+<li>Run <code>LocalAIData-SalienceChat-Setup.exe</code>. Windows SmartScreen may warn because the installer is not code-signed yet: check the file against <code>SHA256SUMS.txt</code> on the download page, then choose <i>More info → Run anyway</i>.</li>
+<li>Go back to the panel. It checks every few seconds and moves on by itself.</li>
+</ol>
+<p data-download-link=""><a class="btn primary" href="#step2" aria-disabled="true">Download for Windows: coming with the first release</a></p>
+
+<h3 id="step3">3 · Install Claude or ChatGPT</h3>
+<p>The panel installs the provider's own command-line tool with one click. You need only one of them.</p>
+<table>
+<tr><th>AI</th><th>Tool the panel installs</th><th>Download</th></tr>
+<tr><td>Claude</td><td><b>Claude Code</b>, Anthropic's official installer from downloads.claude.ai, checked with SHA-256</td><td>about 400 MB</td></tr>
+<tr><td>ChatGPT</td><td><b>Codex CLI</b>, OpenAI's official package from the npm registry, checked with SHA-512 (no npm needed)</td><td>about 160 MB</td></tr>
+</table>
+<p>Already have Claude Code, the Codex CLI or the ChatGPT VS Code extension? The panel finds them and skips this step.</p>
+
+<h3 id="step4">4 · Sign in</h3>
+<p>Click <b>Sign in</b> in the panel. The provider's own sign-in page opens in your browser; the extension never sees your password, and the sign-in stays with Claude Code or the Codex CLI on your PC. After that, start chatting. Switch between Claude and ChatGPT any time from the model menu: same chat, same memory.</p>
+
+<h3 id="trouble">If something goes wrong</h3>
+<ul>
+<li><b>The panel still says the bridge is missing.</b> Run the setup again, then reopen the panel. In Edge, use the same setup: it registers the bridge for both browsers.</li>
+<li><b>An install stops with an error.</b> Check your internet connection and click the install button again. Downloads are checked against the provider's checksum, so a damaged download is never used.</li>
+<li><b>Sign-in does not finish.</b> The panel shows the sign-in link: copy it into the browser where you are signed in to Claude or ChatGPT. For Claude, paste the code the page shows back into the panel.</li>
+<li><b>“Model not in your plan”.</b> Pick another model in the model menu; the list depends on your plan.</li>
+</ul>
+
+<h3 id="remove">Remove it</h3>
+<p>Remove the bridge in Windows Settings → Apps → <i>Salience Chat</i> → Uninstall. Remove the extension in <code>chrome://extensions</code>; Chrome then deletes its chats and memories. Export a backup first in Settings → Your data if you want one. Details are in the <a href="privacy.html">privacy policy</a>.</p>
+</article></div></main>
+<footer><div class="wrap"><span>Salience Protocol · research preview · Apache-2.0</span><span><a href="index.html">Home</a> · <a href="chat.html">Salience Chat</a> · <a href="docs.html">Docs</a> · <a href="benchmarks.html">Benchmarks</a> · <a href="agent.html">Agent CLI</a> · <a href="demo/index.html">Analyser</a> · <a href="get-started.html">Get started</a> · <a href="privacy.html">Privacy</a></span></div></footer>
+</body>
+</html>

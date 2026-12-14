@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy · Salience Protocol</title>
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/logo-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/protocol.css?v=18">
+</head>
+<body>
+<header class="nav solid" id="nav"><div class="wrap"><a class="logo" href="index.html"><img src="assets/logo-64.png" alt="" width="30" height="30">Salience</a><nav><a href="chat.html" class="navprod">Salience Chat</a><a href="index.html#protocol">Protocol</a><a href="index.html#chamber">Live chamber</a><a href="index.html#proof">Proof</a><a href="agent.html">Agent CLI</a><a href="docs.html">Docs</a><a href="benchmarks.html">Benchmarks</a><a href="get-started.html">Get started</a></nav><a class="btn sm primary" href="demo/index.html">Analyse my chats</a></div></header>
+<main class="page"><div class="wrap"><aside class="toc"><a href="#short">In short</a><a href="#stored">What is stored</a><a href="#sent">What is sent</a><a href="#bridge">The local bridge</a><a href="#delete">Export and delete</a><a href="#website">This website and the analyser</a><a href="#children">Children</a><a href="#changes">Changes and contact</a></aside><article class="prose">
+<div class="eyebrow">Privacy policy · last updated 2026-12-13</div>
+<h1>Privacy.</h1>
+<p>This policy covers the <b>Salience Chat</b> Chrome extension (version 1.0.0 and later; versions before 1.0 were named Salience Score), its local AI bridge, and this website, including the in-browser chat analyser.</p>
+
+<h2 id="short">In short</h2>
+<ul>
+<li>Your chats, memories, projects and imported chat history are stored <b>on your computer</b>, inside your Chrome profile.</li>
+<li>When you send a message, that message and the context the extension picks for it are sent to <b>the AI provider you chose</b> (Anthropic for Claude, OpenAI for ChatGPT), through the provider's official command-line tool on your PC, under your own account.</li>
+<li>There is <b>no server of ours</b>. No analytics, no telemetry, no advertising, no tracking. We do not receive, sell or share your data.</li>
+</ul>
+
+<h2 id="stored">What is stored, and where</h2>
+<p>All of this stays on your computer:</p>
+<table>
+<tr><th>Data</th><th>Where</th></tr>
+<tr><td>Chats and messages, including chats you import from a ChatGPT or Claude.ai export</td><td>The extension's IndexedDB, in your Chrome profile</td></tr>
+<tr><td>Memories (key, value, category, importance, scores, edit history)</td><td>IndexedDB</td></tr>
+<tr><td>Retrieval log: which memories and past messages were considered for each reply, and their scores (last 200)</td><td>IndexedDB</td></tr>
+<tr><td>Embeddings, computed <b>on your PC</b> by a bundled model (nothing is downloaded or uploaded for this)</td><td>IndexedDB</td></tr>
+<tr><td>Projects (name, instructions, colour)</td><td><code>chrome.storage.local</code></td></tr>
+<tr><td>Settings (theme, chosen model, which AIs are shown, current chat and project)</td><td>The extension's <code>localStorage</code></td></tr>
+</table>
+<p>The extension does not read your browsing, your tabs or any website. History import reads only the export file you pick; it is parsed inside the extension and nothing is uploaded.</p>
+
+<h2 id="sent">What is sent, to whom, and when</h2>
+<p>Data leaves your computer <b>only when you send a chat message</b> (and when you sign in, see below). For each message the extension builds one request containing:</p>
+<ul>
+<li>your new message;</li>
+<li>the recent turns of the current chat (up to 12);</li>
+<li>the memories and messages from other chats that scored highest for this message, within a small token budget (shown afterwards under Memory → Chat scores → “What the AI saw”);</li>
+<li>the project's name and instructions, if the chat is in a project;</li>
+<li>today's date and the extension's fixed instructions for the AI.</li>
+</ul>
+<p>The request goes to the local bridge on your PC, which hands it to:</p>
+<ul>
+<li><b>Claude Code</b> (Anthropic's official CLI) when you chose Claude. It is sent to <b>Anthropic</b> under your Claude account and Anthropic's terms and privacy policy.</li>
+<li><b>Codex CLI</b> (OpenAI's official CLI) when you chose ChatGPT. It is sent to <b>OpenAI</b> under your ChatGPT account and OpenAI's terms and privacy policy.</li>
+</ul>
+<p>How long the provider keeps it, and whether it is used for training, depends on your account settings with that provider. The reply, and any memory change it proposes, comes back the same way and is stored locally.</p>
+<p>Other network use:</p>
+<ul>
+<li><b>Sign-in.</b> “Connect” starts the provider's own sign-in, which opens the provider's website in your browser. The extension never sees your password; the sign-in is kept by Claude Code or the Codex CLI on your PC.</li>
+<li><b>Install Claude Code.</b> If you click it, the bridge downloads the official Claude Code installer from Anthropic.</li>
+<li><b>Install ChatGPT.</b> If you click it, the bridge downloads OpenAI's official Codex CLI package from the npm registry (registry.npmjs.org), checks it against the registry's SHA-512 checksum, and unpacks it into your Windows user folder. Nothing else is sent.</li>
+<li><b>One-line bridge install.</b> If you paste the install command into PowerShell, it downloads the install script and the bridge package from the project's GitHub release (github.com), checks the package against the SHA-256 value in the script, and runs the same setup as the download. GitHub sees a normal download request (your IP address and browser details); nothing else is sent.</li>
+<li><b>ChatGPT model list.</b> The Codex CLI may ask OpenAI which models your plan offers.</li>
+</ul>
+
+<h2 id="bridge">The local bridge</h2>
+<p>The bridge is a small program installed on your PC, per user, without admin rights. Chrome starts it when the extension needs it. It only relays requests to Claude Code or the Codex CLI, stores no chats or memories, and does not listen on the network. It accepts connections only from the Salience Score extension IDs listed in its native-messaging manifest.</p>
+
+<h2 id="delete">Export and delete</h2>
+<ul>
+<li><b>Export:</b> Settings → Your data → <i>Export all (JSON)</i> saves your chats, memories and projects to a file you choose.</li>
+<li><b>Delete single items:</b> delete chats in Projects and memories in Memory.</li>
+<li><b>Delete everything:</b> remove the extension in <code>chrome://extensions</code>. Chrome then deletes its IndexedDB, <code>chrome.storage</code> and <code>localStorage</code> data. Export first if you want a backup.</li>
+<li><b>Remove the bridge:</b> Windows Settings → Apps → <i>Salience Chat</i> → Uninstall.</li>
+<li>Data already sent to Anthropic or OpenAI is managed in your account with them.</li>
+</ul>
+
+<h2 id="website">This website and the analyser</h2>
+<p>This website has no analytics, no cookies and no forms. It loads fonts from Google Fonts, so your browser contacts Google's font servers when you open a page.</p>
+<p>The <a href="demo/index.html">chat analyser</a> runs entirely in your browser. It downloads the Pyodide Python runtime from the jsDelivr CDN and the analyser code from this site. The export file you choose is read and analysed in your browser and is never uploaded.</p>
+
+<h2 id="children">Children</h2>
+<p>The extension is not directed at children. Use of Claude or ChatGPT is subject to the providers' age requirements.</p>
+
+<h2 id="changes">Changes and contact</h2>
+<p>Changes to this policy are shown by the “last updated” date above and listed in the project's changelog.</p>
+<p>Questions or requests: use the developer contact email shown on the extension's Chrome Web Store listing.</p>
+</article></div></main>
+<footer><div class="wrap"><span>Salience Protocol · research preview · Apache-2.0</span><span><a href="index.html">Home</a> · <a href="chat.html">Salience Chat</a> · <a href="docs.html">Docs</a> · <a href="benchmarks.html">Benchmarks</a> · <a href="agent.html">Agent CLI</a> · <a href="demo/index.html">Analyser</a> · <a href="get-started.html">Get started</a> · <a href="privacy.html">Privacy</a></span></div></footer>
+</body>
+</html>
