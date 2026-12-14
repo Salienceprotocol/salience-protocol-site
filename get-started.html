@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="assets/logo-256.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/protocol.css?v=18">
+<link rel="stylesheet" href="assets/protocol.css?v=22">
 </head>
 <body>
 <header class="nav solid" id="nav"><div class="wrap"><a class="logo" href="index.html"><img src="assets/logo-64.png" alt="" width="30" height="30">Salience</a><nav><a href="chat.html" class="navprod">Salience Chat</a><a href="index.html#protocol">Protocol</a><a href="index.html#chamber">Live chamber</a><a href="index.html#proof">Proof</a><a href="agent.html">Agent CLI</a><a href="docs.html">Docs</a><a href="benchmarks.html">Benchmarks</a><a href="get-started.html" class="on">Get started</a></nav><a class="btn sm primary" href="demo/index.html">Analyse my chats</a></div></header>
@@ -16,12 +16,13 @@
 <h1>Get started.</h1>
 <p>Salience comes in two forms. Pick the one that fits you.</p>
 <div class="paths" id="paths">
-  <a class="path on" href="#chat"><span class="path-k">For everyone</span><b>Use Salience Chat</b><span class="path-d">Chat with Claude or ChatGPT in Chrome, with memory that stays on your PC. Free extension, no coding.</span><span class="path-go">Install steps below ↓</span></a>
-  <a class="path" href="docs.html#install"><span class="path-k">For developers</span><b>Build with Salience</b><span class="path-d">Add Salience context selection to your own AI app or agent with the Python SDK or the Agent CLI.</span><span class="path-go">Developer quickstart →</span></a>
+  <a class="path on" href="#chat"><span class="path-k">For everyone · coming soon</span><b>Use Salience Chat</b><span class="path-d">Chat with Claude or ChatGPT in Chrome, with memory that stays on your PC. Free extension, no coding.</span><span class="path-go">See how setup will work ↓</span></a>
+  <a class="path" href="docs.html#install"><span class="path-k">For developers · live now</span><b>Build with Salience</b><span class="path-d">Add Salience context selection to your own AI app or agent with the Python SDK or the Agent CLI.</span><span class="path-go">Developer quickstart →</span></a>
 </div>
 
 <h2 id="chat">Install Salience Chat</h2>
-<div class="eyebrow" style="margin:0 0 12px">Chrome extension · version 1.0 · free</div>
+<div class="eyebrow" style="margin:0 0 12px">Chrome extension · version 1.0 · free · coming soon</div>
+<p class="honest"><b>Coming soon.</b> Salience Chat is waiting for its Chrome Web Store listing. The steps below show how setup will work; this page will link to the Store as soon as it is live. Developers can use Salience today with the <a href="docs.html#install">Python SDK</a>.</p>
 <p><a href="chat.html">Salience Chat</a> is a chat panel in Chrome that remembers what matters, scores every memory with the Salience formula, and shows you exactly what it sent to the AI. It uses <b>your own Claude or ChatGPT plan</b>: no API key, and no server of ours. Setup takes a few minutes, and the extension walks you through it.</p>
 
 <h3 id="need">What you need</h3>
@@ -33,7 +34,7 @@
 
 <h3 id="step1">1 · Add the extension</h3>
 <p>Add <b>Salience Chat</b> from the Chrome Web Store, then click its icon in the toolbar to open the side panel. The panel shows a <b>Get started</b> guide with the next three steps and ticks each one off.</p>
-<p data-store-link=""><a class="btn primary" href="#step1" aria-disabled="true">Chrome Web Store link: coming with the first release</a></p>
+<p data-store-link=""><a class="btn primary" href="#step1" aria-disabled="true">Chrome Web Store link: coming soon</a></p>
 
 <h3 id="step2">2 · Install the AI bridge</h3>
 <p>Chrome extensions cannot start programs on your PC by themselves. The bridge is a small helper that passes your message to the official Claude or ChatGPT tool on your PC and brings the reply back. It installs for your Windows user only, without admin rights, and does not listen on the network.</p>
@@ -46,7 +47,7 @@
 <li>Run <code>LocalAIData-SalienceChat-Setup.exe</code>. Windows SmartScreen may warn because the installer is not code-signed yet: check the file against <code>SHA256SUMS.txt</code> on the download page, then choose <i>More info → Run anyway</i>.</li>
 <li>Go back to the panel. It checks every few seconds and moves on by itself.</li>
 </ol>
-<p data-download-link=""><a class="btn primary" href="#step2" aria-disabled="true">Download for Windows: coming with the first release</a></p>
+<p data-download-link=""><a class="btn primary" href="#step2" aria-disabled="true">Download for Windows: coming soon</a></p>
 
 <h3 id="step3">3 · Install Claude or ChatGPT</h3>
 <p>The panel installs the provider's own command-line tool with one click. You need only one of them.</p>
@@ -71,6 +72,6 @@
 <h3 id="remove">Remove it</h3>
 <p>Remove the bridge in Windows Settings → Apps → <i>Salience Chat</i> → Uninstall. Remove the extension in <code>chrome://extensions</code>; Chrome then deletes its chats and memories. Export a backup first in Settings → Your data if you want one. Details are in the <a href="privacy.html">privacy policy</a>.</p>
 </article></div></main>
-<footer><div class="wrap"><span>Salience Protocol · research preview · Apache-2.0</span><span><a href="index.html">Home</a> · <a href="chat.html">Salience Chat</a> · <a href="docs.html">Docs</a> · <a href="benchmarks.html">Benchmarks</a> · <a href="agent.html">Agent CLI</a> · <a href="demo/index.html">Analyser</a> · <a href="get-started.html">Get started</a> · <a href="privacy.html">Privacy</a></span></div></footer>
+<footer><div class="wrap"><span>Salience Protocol · SDK live on GitHub · Apache-2.0</span><span><a href="index.html">Home</a> · <a href="chat.html">Salience Chat</a> · <a href="docs.html">Docs</a> · <a href="benchmarks.html">Benchmarks</a> · <a href="agent.html">Agent CLI</a> · <a href="demo/index.html">Analyser</a> · <a href="get-started.html">Get started</a> · <a href="privacy.html">Privacy</a></span></div></footer>
 </body>
 </html>

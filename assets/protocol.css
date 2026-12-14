@@ -556,7 +556,7 @@ section{padding:clamp(72px,9vw,128px) 0}
 
 /* ===== Salience Chat: nav link, home band, product page ===== */
 .nav nav a.navprod{color:var(--amber);position:relative}
-.nav nav a.navprod::after{content:"NEW";font:600 8.5px var(--mono);letter-spacing:.08em;color:#1a0f0a;background:var(--amber);border-radius:4px;padding:1px 4px;margin-left:6px;vertical-align:2px}
+.nav nav a.navprod::after{content:"SOON";font:600 8.5px var(--mono);letter-spacing:.08em;color:#1a0f0a;background:var(--amber);border-radius:4px;padding:1px 4px;margin-left:6px;vertical-align:2px}
 .nav nav a.navprod.on::after{display:none}
 .prodband{padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(40px,5vw,72px)}
 .pb{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;border:1px solid #ffb34766;border-radius:22px;padding:clamp(26px,3.6vw,48px);
@@ -647,3 +647,12 @@ section{padding:clamp(72px,9vw,128px) 0}
 .prose .audience{border:1px solid #ffb34755;border-radius:12px;padding:12px 16px;background:#ffb3470d;font-size:14.5px}
 .prose .audience a{color:var(--amber)}
 @media (max-width:700px){.paths{grid-template-columns:1fr}}
+
+/* hero headline on two lines (the word animation wraps <br> in a span, so give that span its own line) */
+.words .w:has(br){display:block;height:0;overflow:hidden}
+.hero2 h1.hero-two{max-width:none;font-size:clamp(28px,3.5vw,50px)}
+/* live / coming soon */
+.btn.soon{cursor:default;opacity:.75;pointer-events:none}
+.prod .pipcmd{display:block;font:12px/1.5 var(--mono);color:var(--amber);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:8px 10px;margin:4px 0 12px;white-space:normal;word-break:break-all;user-select:all}
+.prod .prod-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.prod .prod-btns .btn{margin:0}

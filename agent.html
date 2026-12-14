@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="assets/logo-256.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/protocol.css?v=18">
+<link rel="stylesheet" href="assets/protocol.css?v=22">
 </head>
 <body>
 <header class="nav solid" id="nav"><div class="wrap"><a class="logo" href="index.html"><img src="assets/logo-64.png" alt="" width="30" height="30">Salience</a><nav><a href="chat.html" class="navprod">Salience Chat</a><a href="index.html#protocol">Protocol</a><a href="index.html#chamber">Live chamber</a><a href="index.html#proof">Proof</a><a href="agent.html" class="on">Agent CLI</a><a href="docs.html">Docs</a><a href="benchmarks.html">Benchmarks</a><a href="get-started.html">Get started</a></nav><a class="btn sm primary" href="demo/index.html">Analyse my chats</a></div></header>
@@ -19,9 +19,9 @@ and when it is time, writes a <strong>handoff</strong> for a new session: the fi
 your next task, and your latest exchanges word for word. Everything runs on your machine.</p>
 
 <h2 id="install">Install</h2>
-<p>From source for now (a PyPI release comes with the beta). Python 3.9+, no other dependencies.</p>
-<pre><code>pip install -e salience-management     # the scoring library
-pip install -e salience-agent
+<p>Live on <a href="https://github.com/Salienceprotocol/salience-agent">GitHub</a>. Install straight from there with Python 3.9+ and Git, no other dependencies.</p>
+<pre><code>pip install "git+https://github.com/Salienceprotocol/salience-management.git"   # the scoring library
+pip install "git+https://github.com/Salienceprotocol/salience-agent.git"
 cd your-project
 salience-agent install --hook          # adds /fresh and a size warning to this project</code></pre>
 <p><code>install</code> writes <code>.claude/commands/fresh.md</code>. With <code>--hook</code> it also adds a <code>UserPromptSubmit</code> hook to
@@ -77,6 +77,6 @@ It measures tokens and dollars only, not answer quality. For quality, see the <a
 conversation, so add <code>.salience/</code> to <code>.gitignore</code>.</p>
 
 </article></div></main>
-<footer><div class="wrap"><span>Salience Protocol · research preview · Apache-2.0</span><span><a href="index.html">Home</a> · <a href="chat.html">Salience Chat</a> · <a href="docs.html">Docs</a> · <a href="benchmarks.html">Benchmarks</a> · <a href="agent.html">Agent CLI</a> · <a href="demo/index.html">Analyser</a> · <a href="get-started.html">Get started</a> · <a href="privacy.html">Privacy</a></span></div></footer>
+<footer><div class="wrap"><span>Salience Protocol · SDK live on GitHub · Apache-2.0</span><span><a href="index.html">Home</a> · <a href="chat.html">Salience Chat</a> · <a href="docs.html">Docs</a> · <a href="benchmarks.html">Benchmarks</a> · <a href="agent.html">Agent CLI</a> · <a href="demo/index.html">Analyser</a> · <a href="get-started.html">Get started</a> · <a href="privacy.html">Privacy</a></span></div></footer>
 </body>
 </html>

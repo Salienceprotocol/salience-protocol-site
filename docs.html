@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="assets/logo-256.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/protocol.css?v=18">
+<link rel="stylesheet" href="assets/protocol.css?v=22">
 </head>
 <body>
 <header class="nav solid" id="nav"><div class="wrap"><a class="logo" href="index.html"><img src="assets/logo-64.png" alt="" width="30" height="30">Salience</a><nav><a href="chat.html" class="navprod">Salience Chat</a><a href="index.html#protocol">Protocol</a><a href="index.html#chamber">Live chamber</a><a href="index.html#proof">Proof</a><a href="agent.html">Agent CLI</a><a href="docs.html" class="on">Docs</a><a href="benchmarks.html">Benchmarks</a><a href="get-started.html">Get started</a></nav><a class="btn sm primary" href="demo/index.html">Analyse my chats</a></div></header>
@@ -17,19 +17,22 @@
 
 
 <h2 id="overview">Overview</h2>
-<p class="audience"><b>This page is for developers</b> who want to use Salience in their own app or agent. Looking for the chat app? <a href="get-started.html#chat">Install Salience Chat →</a></p>
+<p class="audience"><b>This page is for developers</b> who want to use Salience in their own app or agent. Looking for the chat app? <a href="chat.html">Salience Chat (coming soon) →</a></p>
 <p>Salience decides which earlier messages go into the next model call. You give it the history and the current
 request; it returns the subset that fits your token budget, ranked by how useful each item is for that request,
 with a reason for every keep and drop.</p>
 <p>It is a selection layer, not a model and not a vector database. It works with any LLM: you build the prompt from the
 items it returns.</p>
-<p class="honest"><b>Status: research preview (formula 0.2.1, params hash <code>eae99eb0e6a6</code>), not yet published on PyPI.</b> The Python core is stable enough to evaluate. The
-API may change before 1.0. Measured results are on the <a href="benchmarks.html">benchmarks page</a>.</p>
+<p class="honest"><b>Status: live, version 0.2.1 (formula 0.2.1, params hash <code>eae99eb0e6a6</code>), open source on <a href="https://github.com/Salienceprotocol/salience-management">GitHub</a>.</b> Install it with one <code>pip</code> command below. The
+API may still change before 1.0. Measured results are on the <a href="benchmarks.html">benchmarks page</a>.</p>
 
 <h2 id="install">Install the SDK</h2>
-<p>Python 3.9+. The core has no dependencies.</p>
-<pre><code>git clone &lt;repository&gt; salience-management
+<p>Python 3.9+. The core has no dependencies. Install it straight from GitHub (needs Git on your PC; a PyPI package follows):</p>
+<pre><code>pip install "git+https://github.com/Salienceprotocol/salience-management.git"</code></pre>
+<p>Or work from the source and run the tests:</p>
+<pre><code>git clone https://github.com/Salienceprotocol/salience-management.git
 cd salience-management
+pip install -e .
 python -m unittest discover -s tests -v</code></pre>
 <p>Optional extras: <code>anthropic</code> for the answer-quality check; a local Ollama server for embedding-based
 relevance and the benchmark's local judge.</p>
@@ -153,6 +156,6 @@ instructions, corrections and the latest exchange, and explains each choice. Use
 
 
 </article></div></main>
-<footer><div class="wrap"><span>Salience Protocol · research preview · Apache-2.0</span><span><a href="index.html">Home</a> · <a href="chat.html">Salience Chat</a> · <a href="docs.html">Docs</a> · <a href="benchmarks.html">Benchmarks</a> · <a href="agent.html">Agent CLI</a> · <a href="demo/index.html">Analyser</a> · <a href="get-started.html">Get started</a> · <a href="privacy.html">Privacy</a></span></div></footer>
+<footer><div class="wrap"><span>Salience Protocol · SDK live on GitHub · Apache-2.0</span><span><a href="index.html">Home</a> · <a href="chat.html">Salience Chat</a> · <a href="docs.html">Docs</a> · <a href="benchmarks.html">Benchmarks</a> · <a href="agent.html">Agent CLI</a> · <a href="demo/index.html">Analyser</a> · <a href="get-started.html">Get started</a> · <a href="privacy.html">Privacy</a></span></div></footer>
 </body>
 </html>

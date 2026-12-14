@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="assets/logo-256.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/protocol.css?v=18">
+<link rel="stylesheet" href="assets/protocol.css?v=22">
 </head>
 <body>
 
@@ -24,8 +24,8 @@
 <section class="hero hero2" id="top">
   <div class="gridbg"></div>
   <div class="wrap">
-    <a class="pill rv" style="--rd:40ms" href="chat.html"><b>NEW · SALIENCE CHAT v1.0</b><span class="beat"></span>Our first product · free Chrome extension →</a>
-    <h1 class="words" data-words style="--rd:120ms">Inference makes AI think efficiently. <span class="sal">Salience</span> decides <em class="s">what deserves its attention.</em></h1>
+    <a class="pill rv" style="--rd:40ms" href="chat.html"><b>COMING SOON · SALIENCE CHAT v1.0</b><span class="beat"></span>Our first product · free Chrome extension →</a>
+    <h1 class="words hero-two" data-words style="--rd:120ms">AI Inference optimises <em class="s">token</em> <em class="s">generation.</em><br>AI <span class="sal">Salience</span> optimises <em class="s">cognitive</em> <em class="s">information</em> <em class="s">selection.</em></h1>
     <div class="vs rv" style="--rd:420ms">
       <div class="vcard">
         <span class="k">Inference</span>
@@ -58,7 +58,7 @@
 <section id="two" class="two">
   <div class="wrap">
     <div class="eyebrow rv" data-n="✦">Two different problems</div>
-    <h2 class="rv two-h"><span>AI Inference optimises <em class="s">token generation.</em></span><span>AI <span class="sal">Salience</span> optimises <em class="s">cognitive information selection.</em></span></h2>
+    <h2 class="rv two-h"><span>Inference makes AI think efficiently.</span><span><span class="sal">Salience</span> decides <em class="s">what deserves its attention.</em></span></h2>
     <div class="defs">
       <div class="def rv">
         <span class="k">AI inference</span>
@@ -82,10 +82,10 @@
   <div class="wrap">
     <div class="pb rv">
       <div class="pb-l">
-        <div class="eyebrow" data-n="✦">Our first product</div>
+        <div class="eyebrow" data-n="✦">Our first product · coming soon</div>
         <h2><span class="sal">Salience</span> Chat <span class="pb-v">v1.0</span></h2>
         <p class="pb-sub">One chat for Claude and ChatGPT that remembers what matters. A free Chrome extension that uses the plan you already have, keeps your memory on your PC, and shows exactly what it sent to the AI.</p>
-        <div class="cta"><a class="btn primary" href="chat.html">Meet Salience Chat →</a><a class="btn" href="get-started.html#chat">Install free</a></div>
+        <div class="cta"><a class="btn primary" href="chat.html">Meet Salience Chat →</a><span class="btn soon" aria-disabled="true">Coming soon to the Chrome Web Store</span></div>
       </div>
       <ul class="pb-r">
         <li><b>Claude + ChatGPT</b><span>switch mid-chat, same memory</span></li>
@@ -380,11 +380,11 @@
 <section id="agent">
   <div class="wrap split" style="align-items:start">
     <div>
-      <div class="eyebrow rv" data-n="07">MVP · Salience Agent 0.1</div>
+      <div class="eyebrow rv" data-n="07">Live · Salience Agent 0.2</div>
       <h2 class="words" data-words>Fresh start, with <span class="sal">Salience</span> <em class="s">memory.</em></h2>
       <p class="sub rv" style="margin-bottom:28px">When a Claude Code session grows past a threshold, Salience Agent starts a new one with a handoff: the files you touched, the history that matters for your next task, and your latest exchanges word for word. Runs locally. Nothing leaves your machine.</p>
       <ol class="steps">
-        <li class="rv"><div><b>Install</b><p>From source for now (PyPI comes with the beta): <code>pip install -e salience-management -e salience-agent</code>, then <code>salience-agent install --hook</code> in your project. It adds a <code>/fresh</code> command and a size warning.</p></div></li>
+        <li class="rv"><div><b>Install</b><p>One command from GitHub: <code>pip install "git+https://github.com/Salienceprotocol/salience-agent.git"</code> (after the SDK, see the quickstart), then <code>salience-agent install --hook</code> in your project. It adds a <code>/fresh</code> command and a size warning.</p></div></li>
         <li class="rv" style="--rd:80ms"><div><b>Work as usual</b><p>When the context passes 120k tokens, the hook tells you. <code>salience-agent status</code> shows the size any time.</p></div></li>
         <li class="rv" style="--rd:160ms"><div><b>Fresh start</b><p><code>/fresh add retries to the webhook</code> writes <code>.salience/handoff.md</code>. Run <code>/clear</code>, send the line it gives you, and keep going.</p></div></li>
         <li class="rv" style="--rd:240ms"><div><b>See what you saved</b><p><code>salience-agent savings</code> replays your session's real token usage with and without fresh starts, caching included.</p></div></li>
@@ -408,8 +408,8 @@
     <p class="sub rv">Start with the free analyser. If it doesn't help your chats, you'll see that too.</p>
     <div class="prods">
       <div class="prod lead rv"><span class="card tag ok" style="padding:4px 10px;border-radius:999px;align-self:flex-start;background:none">available · free</span><h3 style="font-size:28px">Salience History Analyser</h3><p>Drop in a ChatGPT or Claude export, or a Claude Code session. See what each request really needed, what Salience would have sent, and what it would have saved. It runs in your browser, and nothing is uploaded.</p><a class="btn primary" href="demo/index.html">Open the analyser →</a></div>
-      <div class="prod rv" style="--rd:100ms"><span class="card tag warn" style="padding:4px 10px;border-radius:999px;align-self:flex-start;background:none">beta · MVP</span><h3>Salience Agent</h3><p>Coding-agent memory for Claude Code: fresh starts with memory, size warnings, and a savings replay of your real sessions.</p><a class="btn" href="agent.html">Quickstart</a></div>
-      <div class="prod rv" style="--rd:200ms"><span class="card tag" style="padding:4px 10px;border-radius:999px;align-self:flex-start;background:none">developer preview</span><h3>Salience SDK</h3><p>The Python library. Five calls: write, select, explain, feedback, report. Budgeted, explainable memory in front of any model. No dependencies.</p><a class="btn" href="docs.html">Docs</a></div>
+      <div class="prod rv" style="--rd:100ms"><span class="card tag ok" style="padding:4px 10px;border-radius:999px;align-self:flex-start;background:none">live · open source</span><h3>Salience Agent</h3><p>Coding-agent memory for Claude Code: fresh starts with memory, size warnings, and a savings replay of your real sessions.</p><div class="prod-btns"><a class="btn" href="agent.html">Quickstart</a><a class="btn" href="https://github.com/Salienceprotocol/salience-agent">GitHub</a></div></div>
+      <div class="prod rv" style="--rd:200ms"><span class="card tag ok" style="padding:4px 10px;border-radius:999px;align-self:flex-start;background:none">live · open source</span><h3>Salience SDK</h3><p>The Python library. Five calls: write, select, explain, feedback, report. Budgeted, explainable memory in front of any model. No dependencies.</p><code class="pipcmd">pip install "git+https://github.com/Salienceprotocol/salience-management.git"</code><div class="prod-btns"><a class="btn" href="docs.html">Docs</a><a class="btn" href="https://github.com/Salienceprotocol/salience-management">GitHub</a></div></div>
     </div>
   </div>
 </section>
@@ -439,11 +439,11 @@
     <div class="eyebrow rv" data-n="10" style="justify-content:center">Start</div>
     <h2 class="words" data-words>Send less. <em class="s grad">Keep what matters.</em></h2>
     <p class="sub rv"><b class="sal">Salience</b>: the right context, not the whole context. See it on your own history first. Nothing is uploaded.</p>
-    <div class="cta rv"><a class="btn primary" href="demo/index.html">Analyse my chats →</a><a class="btn" href="agent.html">Salience Agent (preview)</a><a class="btn" href="docs.html">Developer docs</a></div>
+    <div class="cta rv"><a class="btn primary" href="demo/index.html">Analyse my chats →</a><a class="btn" href="docs.html#install">Install the SDK</a><a class="btn" href="https://github.com/Salienceprotocol">GitHub</a></div>
   </div>
 </section>
 
-<footer><div class="wrap"><span><span class="sal">Salience</span> Protocol · the right context, not the whole context · research preview, not yet released · Apache-2.0 · not affiliated with Anthropic or OpenAI</span><span><a href="chat.html">Salience Chat</a> · <a href="docs.html">Docs</a> · <a href="benchmarks.html">Benchmarks</a> · <a href="agent.html">Agent CLI</a> · <a href="demo/index.html">Analyser</a> · <a href="get-started.html">Get started</a> · <a href="privacy.html">Privacy</a></span></div></footer>
+<footer><div class="wrap"><span><span class="sal">Salience</span> Protocol · the right context, not the whole context · SDK live on GitHub · Salience Chat coming soon · Apache-2.0 · not affiliated with Anthropic or OpenAI</span><span><a href="chat.html">Salience Chat</a> · <a href="docs.html">Docs</a> · <a href="https://github.com/Salienceprotocol">GitHub</a> · <a href="benchmarks.html">Benchmarks</a> · <a href="agent.html">Agent CLI</a> · <a href="demo/index.html">Analyser</a> · <a href="get-started.html">Get started</a> · <a href="privacy.html">Privacy</a></span></div></footer>
 
 <script src="assets/protocol.js?v=6"></script>
 <script src="assets/hero.js?v=1"></script>
