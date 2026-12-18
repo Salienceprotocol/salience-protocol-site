@@ -16,7 +16,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ENGINE = os.path.join(HERE, "..", "salience-management", "ui", "chat-analyzer", "py")
-PAGES = ["index.html", "docs.html", "benchmarks.html", "agent.html", "privacy.html", "get-started.html", "chat.html", "demo/index.html"]
+PAGES = ["index.html", "docs.html", "benchmarks.html", "agent.html", "privacy.html", "get-started.html", "chat.html", "token.html", "demo/index.html"]
 # Private names must never appear on the public site. Extra words can be added with
 # SALIENCE_PRIVATE_WORDS="word1,word2".
 PRIVATE = [w for w in os.environ.get("SALIENCE_PRIVATE_WORDS", "").split(",") if w.strip()]

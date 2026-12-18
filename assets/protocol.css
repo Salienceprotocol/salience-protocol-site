@@ -656,3 +656,38 @@ section{padding:clamp(72px,9vw,128px) 0}
 .prod .pipcmd{display:block;font:12px/1.5 var(--mono);color:var(--amber);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:8px 10px;margin:4px 0 12px;white-space:normal;word-break:break-all;user-select:all}
 .prod .prod-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 .prod .prod-btns .btn{margin:0}
+
+/* ---------- social links + $SLP (v23) ---------- */
+.nav .social{display:flex;align-items:center;gap:4px;margin-left:4px}
+.nav .social a{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:var(--text-2);transition:color .2s,background .2s}
+.nav .social a:hover{color:var(--text);background:#ffffff12}
+.nav .social svg{width:16px;height:16px;fill:currentColor}
+.nav nav a.navtok{color:var(--kept)}
+@media (max-width:600px){.nav .social a{width:28px;height:28px}.nav .social a:nth-child(3){display:none}}
+.tok-hero{display:flex;align-items:center;gap:18px;margin:6px 0 8px}
+.tok-hero img{width:64px;height:64px;border-radius:50%;box-shadow:0 0 40px #ff7a3d55}
+.tok-hero .t{font:600 13px var(--mono);letter-spacing:.08em;color:var(--kept);text-transform:uppercase}
+.ca{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#07080c;border:1px solid var(--line-2);border-radius:14px;padding:14px 16px;margin:18px 0}
+.ca code{font:14px var(--mono)!important;color:var(--text)!important;word-break:break-all;flex:1;min-width:240px}
+.ca .k{font:600 11px var(--mono);letter-spacing:.1em;color:var(--text-3);width:100%}
+.ca button{font:600 13px var(--sans);border:1px solid var(--line-3);background:var(--deck-3);color:var(--text);border-radius:10px;padding:8px 14px;cursor:pointer}
+.ca button:hover{border-color:var(--amber)}
+.tok-links{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 6px}
+.tok-links .btn{margin-top:0}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+.facts div{background:var(--deck);border:1px solid var(--line);border-radius:14px;padding:16px}
+.facts b{display:block;font:600 22px var(--display);color:var(--text);margin-top:4px}
+.facts span{font:12px var(--mono);color:var(--text-3);letter-spacing:.04em}
+.facts .ok b{color:var(--kept)}
+@media (max-width:820px){.facts{grid-template-columns:1fr 1fr}}
+.tok-warn{border:1px solid #ff4d5e55;background:#ff4d5e10;border-radius:14px;padding:14px 18px;margin:18px 0}
+.tok-warn p{margin:4px 0}
+.alloc{display:flex;height:14px;border-radius:99px;overflow:hidden;margin:14px 0 6px;border:1px solid var(--line-2)}
+.alloc i{display:block;height:100%}
+@media (max-width:1520px){.nav .wrap{gap:18px}.nav nav{gap:16px}}
+@media (max-width:1240px){.nav .social a:nth-child(3){display:none}.nav nav{gap:13px;font-size:12px}}
+@media (max-width:600px){.nav .wrap{gap:8px}.nav .social{margin-left:auto;gap:0}.nav .btn{margin-left:0;padding:7px 10px;font-size:12px}}
+/* mid widths: drop secondary menu links (all stay in the footer) so the button never clips */
+@media (max-width:1400px) and (min-width:981px){.nav nav a[href$="#chamber"],.nav nav a[href$="#proof"]{display:none}.nav .lsub{display:none}}
+@media (max-width:1180px) and (min-width:981px){.nav nav a[href="benchmarks.html"],.nav nav a[href="agent.html"],.nav nav a[href="#story"]{display:none}}
+@media (max-width:1520px){.nav .lsub{display:none}}
